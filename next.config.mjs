@@ -45,6 +45,19 @@ const nextConfig = {
 
   trailingSlash: true,
 
+  // Root layout calls `readColorToken`, which reads these files at runtime on
+  // dynamic Vercel routes; without tracing they are missing from `/var/task`.
+  ...(writingFromR2
+    ? {
+        outputFileTracingIncludes: {
+          '/**': [
+            './app/styles/tokens/colors.css',
+            './app/styles/dark-mode.css',
+          ],
+        },
+      }
+    : {}),
+
   // Experimental features
   experimental: {
     // TypeScript 7 is the native compiler and does not expose the JavaScript
