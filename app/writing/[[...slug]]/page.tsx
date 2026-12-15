@@ -23,18 +23,17 @@ import {
 import { postCardPath } from '@/lib/share-cards.mjs';
 import { smartQuotes } from '@/lib/typography';
 import { AUTHOR_NAME, canonicalPostUrl, SITE_URL } from '@/lib/utils';
-import routes from '@/data/routes';
+import { writingRoute } from '@/data/routes';
 import { getAdjacentPosts } from '@/lib/writing';
-
-const writingLabel =
-  routes.find((route) => route.path === '/writing')?.label ?? '每日日誌';
 import WritingIndex, { metadata as indexMetadata } from '../WritingIndex';
+
+const writingLabel = writingRoute.label;
 
 interface PageProps {
   params: Promise<{ slug?: string[] }>;
 }
 
-export const dynamic = writingFromR2() ? 'force-dynamic' : 'force-static';
+export const dynamic = 'force-static';
 
 export async function generateStaticParams() {
   if (writingFromR2()) {

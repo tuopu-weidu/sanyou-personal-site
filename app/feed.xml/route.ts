@@ -1,9 +1,7 @@
 import { WRITING_DESCRIPTION } from '@/lib/schema';
 import { AUTHOR_NAME, SITE_URL } from '@/lib/utils';
 import { getWritingItems } from '@/lib/writing';
-import { writingFromR2 } from '@/lib/writing-storage.mjs';
-
-export const dynamic = writingFromR2() ? 'force-dynamic' : 'force-static';
+export const dynamic = 'force-static';
 
 /**
  * Text as XML 1.0 can carry it. A control character such as a vertical tab

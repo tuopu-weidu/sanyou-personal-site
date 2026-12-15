@@ -4,7 +4,6 @@ import routes from '@/data/routes';
 import { RESUME_JSON_URL } from '@/lib/resumeJson';
 import { AUTHOR_NAME, SITE_DESCRIPTION, SITE_URL } from '@/lib/utils';
 import { getWritingItems } from '@/lib/writing';
-import { writingFromR2 } from '@/lib/writing-storage.mjs';
 import { metadata as about } from '../about/page';
 import { metadata as contact } from '../contact/page';
 import { metadata as projects } from '../projects/page';
@@ -13,7 +12,7 @@ import { metadata as speaking } from '../speaking/page';
 import { metadata as stats } from '../stats/page';
 import { metadata as writing } from '../writing/WritingIndex';
 
-export const dynamic = writingFromR2() ? 'force-dynamic' : 'force-static';
+export const dynamic = 'force-static';
 
 /** Each page's own description, so this file says what the page says. */
 const PAGES: Record<string, Metadata> = {

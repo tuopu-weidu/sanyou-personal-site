@@ -3,7 +3,7 @@ import { AUTHOR_NAME } from '@/lib/utils';
 export const ENGLISH_NAME = 'Haoyang Wang';
 export const ENGLISH_ROLE = 'High school student and software developer';
 
-interface Route {
+export interface Route {
   label: string;
   en: string;
   path: string;
@@ -55,5 +55,16 @@ const routes: Route[] = [
     path: '/contact',
   },
 ];
+
+export function routeForPath(path: string): Route {
+  const route = routes.find((entry) => entry.path === path);
+  if (!route) {
+    throw new Error(`Missing route ${path}`);
+  }
+  return route;
+}
+
+/** `/writing` nav entry; typed explicitly so page modules never see `undefined`. */
+export const writingRoute: Route = routeForPath('/writing');
 
 export default routes;

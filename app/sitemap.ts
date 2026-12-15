@@ -3,9 +3,7 @@ import type { MetadataRoute } from 'next';
 import routes from '@/data/routes';
 import { getAllPosts } from '@/lib/posts';
 import { canonicalPostUrl, SITE_URL } from '@/lib/utils';
-import { writingFromR2 } from '@/lib/writing-storage.mjs';
-
-export const dynamic = writingFromR2() ? 'force-dynamic' : 'force-static';
+export const dynamic = 'force-static';
 
 type CrawlHints = Pick<
   MetadataRoute.Sitemap[number],

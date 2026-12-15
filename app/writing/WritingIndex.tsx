@@ -14,15 +14,8 @@ import {
 } from '@/lib/schema';
 import { smartQuotes } from '@/lib/typography';
 import { withBasePath } from '@/lib/utils';
-import routes from '@/data/routes';
+import { writingRoute } from '@/data/routes';
 import { getWritingItems, type WritingItem as Item } from '@/lib/writing';
-
-function routeForWriting() {
-  const route = routes.find((entry) => entry.path === '/writing');
-  if (!route) throw new Error('Missing /writing route');
-  return route;
-}
-const writingRoute = routeForWriting();
 
 const writingMetadata = createPageMetadata({
   title: writingRoute.label,

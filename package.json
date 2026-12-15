@@ -12,7 +12,7 @@
   },
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build --webpack",
+    "build": "node scripts/configure-writing-dynamic.mjs && next build --webpack",
     "writing:pull": "node scripts/pull-writing-from-r2.mjs",
     "lint": "biome check .",
     "type-check": "tsc --noEmit",
