@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import { sharedOpenGraph } from '@/lib/metadata';
-import { getPostSlugs } from '@/lib/posts';
 import { HOME_CARD_PATH } from '@/lib/share-cards.mjs';
-import { AUTHOR_NAME, SITE_URL, TWITTER_HANDLE } from '@/lib/utils';
+import { AUTHOR_NAME, SITE_URL } from '@/lib/utils';
 import { metadata as aboutMetadata } from '../about/page';
 import { metadata as contactMetadata } from '../contact/page';
 import { metadata as notFoundMetadata } from '../not-found';
@@ -11,19 +10,14 @@ import { metadata as projectsMetadata } from '../projects/page';
 import { metadata as resumeMetadata } from '../resume/page';
 import { metadata as speakingMetadata } from '../speaking/page';
 import { metadata as statsMetadata } from '../stats/page';
-import { generateMetadata as generatePostMetadata } from '../writing/[slug]/page';
-import { metadata as writingMetadata } from '../writing/page';
+import { metadata as writingMetadata } from '../writing/WritingIndex';
 
 /**
  * Next replaces a route's `openGraph`, `twitter`, and `alternates` objects
  * rather than merging them, so anything a route omits vanishes from that page.
  */
-const sharedFields = { siteName: sharedOpenGraph?.siteName, locale: 'en_US' };
-const sharedTwitterFields = {
-  card: 'summary_large_image',
-  site: TWITTER_HANDLE,
-  creator: TWITTER_HANDLE,
-};
+const sharedFields = { siteName: sharedOpenGraph?.siteName, locale: 'zh_TW' };
+const sharedTwitterFields = { card: 'summary_large_image' };
 
 describe('page metadata', () => {
   it.each([
@@ -50,6 +44,8 @@ describe('page metadata', () => {
       ...sharedTwitterFields,
       ...share,
     });
+    expect(metadata.twitter).not.toHaveProperty('site');
+    expect(metadata.twitter).not.toHaveProperty('creator');
     expect(JSON.stringify(metadata.openGraph?.images)).toContain(
       HOME_CARD_PATH,
     );
@@ -60,19 +56,5 @@ describe('page metadata', () => {
     expect(writingMetadata.alternates?.types).toEqual({
       'application/rss+xml': '/feed.xml',
     });
-  });
-
-  // A post declares the card generated for it rather than the site card, so a
-  // shared essay does not look like a shared homepage. A post's own `image` is
-  // for JSON-LD, because it is not the shape `summary_large_image` wants.
-  it.each(getPostSlugs())('%s keeps a share card of its own', async (slug) => {
-    const metadata = await generatePostMetadata({
-      params: Promise.resolve({ slug }),
-    });
-
-    expect(metadata.openGraph?.images).toMatchObject([
-      { url: `${SITE_URL}/og/writing/${slug}.png` },
-    ]);
-    expect(metadata.twitter?.images).toEqual(metadata.openGraph?.images);
   });
 });

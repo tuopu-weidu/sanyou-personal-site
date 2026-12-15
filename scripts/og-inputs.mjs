@@ -18,7 +18,7 @@ import { formatDate } from '../src/lib/dates.mjs';
 import { readMarkdownReferences } from '../src/lib/markdown-assets.mjs';
 import { listPostFiles, readPostFile } from '../src/lib/post-files.mjs';
 import { CARD_SIZE, postCardPath } from '../src/lib/share-cards.mjs';
-import { DISPLAY_FONT } from './lib/fonts.mjs';
+import { CHINESE_FONTS, DISPLAY_FONT } from './lib/fonts.mjs';
 import { readImageRenderer } from './lib/image-renderer.mjs';
 import { readSiteConfig } from './lib/site.mjs';
 
@@ -29,7 +29,7 @@ export {
 } from '../src/lib/share-cards.mjs';
 export const LEDGER_PATH = '/og.meta.json';
 
-/** The three type roles, as exact checksummed TTFs (see `lib/fonts.mjs`). */
+/** The three type roles and Traditional Chinese fallback, all checksummed. */
 export const CARD_FONTS = [
   DISPLAY_FONT,
   {
@@ -48,6 +48,7 @@ export const CARD_FONTS = [
     url: 'https://fonts.gstatic.com/s/newsreader/v26/cY9qfjOCX1hbuyalUrK49dLac06G1ZGsZBtoBCzBDXXD9JVF438weI_ADA.ttf',
     sha256: 'b8f5e0a8bdd6a12c722ca5635d9da87e77ccbb2d0172112e34e00c4e55f2cd5a',
   },
+  ...CHINESE_FONTS,
 ];
 
 /**
@@ -80,11 +81,9 @@ const GENERATOR_SOURCES = [
 function ogProfileSnapshot(profile) {
   return {
     name: profile.name,
-    employer: profile.employer,
+    brand: profile.brand,
+    role: profile.role,
     focus: profile.focus,
-    countriesVisited: profile.countriesVisited,
-    computingSince: profile.computingSince,
-    currentCity: profile.currentCity,
   };
 }
 
@@ -255,14 +254,14 @@ function measurePost(markdown) {
   const words = countProseWords(markdown);
 
   return [
-    { label: 'Words', value: words.toLocaleString('en-US') },
+    { label: '字詞數', value: words.toLocaleString('zh-TW') },
     {
-      label: 'Unique external links',
+      label: '外部連結數',
       value: String(countUniqueExternalLinks(markdown)),
     },
     {
-      label: 'Reading time',
-      value: `${Math.max(1, Math.round(words / READING_WORDS_PER_MINUTE))} min`,
+      label: '閱讀時間',
+      value: `${Math.max(1, Math.round(words / READING_WORDS_PER_MINUTE))} 分鐘`,
     },
   ];
 }

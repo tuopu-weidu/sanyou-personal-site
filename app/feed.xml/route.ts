@@ -52,10 +52,10 @@ export async function GET() {
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${escapeXml(AUTHOR_NAME)} - Writing</title>
+    <title>${escapeXml(AUTHOR_NAME)}的每日日誌</title>
     <link>${SITE_URL}/writing/</link>
     <description>${escapeXml(WRITING_DESCRIPTION)}</description>
-    <language>en-us</language>
+    <language>zh-Hant</language>
     <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>${rssItems}
   </channel>
 </rss>`;

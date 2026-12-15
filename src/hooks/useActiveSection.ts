@@ -20,6 +20,16 @@ const LINE_ALLOWANCE = 8;
 /** Scroll offsets are fractional, so "at the bottom" needs a couple of pixels. */
 const BOTTOM_TOLERANCE = 2;
 
+// Browsers percent-encode Chinese fragments; element ids contain the actual text.
+function fragmentId(hash: string): string {
+  try {
+    return decodeURIComponent(hash.slice(1));
+  } catch {
+    // A malformed fragment from an external link cannot name a section.
+    return '';
+  }
+}
+
 interface ActiveSection<Id extends string> {
   /** The section the reader is in; the first one until any has been reached. */
   activeId: Id | undefined;
@@ -200,7 +210,7 @@ export default function useActiveSection<Id extends string>(
     };
 
     const readFragment = () => {
-      requested.current = window.location.hash.slice(1);
+      requested.current = fragmentId(window.location.hash);
       schedule();
     };
 
@@ -224,7 +234,7 @@ export default function useActiveSection<Id extends string>(
       row.style.setProperty('--scrolled', `${row.scrollLeft}px`);
     };
 
-    requested.current = window.location.hash.slice(1);
+    requested.current = fragmentId(window.location.hash);
     remeasure.current = schedule;
     // A page too short to scroll is never measured, so it starts on the first.
     setActiveId((current) => current ?? sectionIds[0]);
@@ -261,7 +271,7 @@ export default function useActiveSection<Id extends string>(
     }
 
     armSmoothScroll();
-    requested.current = event.currentTarget.hash.slice(1);
+    requested.current = fragmentId(event.currentTarget.hash);
     // The jump may have nowhere to scroll, and then no scroll event follows.
     remeasure.current();
   }, []);

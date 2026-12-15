@@ -159,6 +159,14 @@ afterEach(() => {
 });
 
 describe('useActiveSection', () => {
+  it('selects a Chinese fragment even when two sections land at the bottom', () => {
+    page.tops = { 簡介: 500, 技術方向: 5300, 工作方式: 5600 };
+    page.scrollY = maxScroll();
+    window.history.replaceState({}, '', '/about/#技術方向');
+    render(<Subject ids={Object.keys(page.tops)} />);
+    expect(current()).toBe('技術方向');
+  });
+
   it('follows the reader through every section in order', () => {
     render(<Subject />);
 

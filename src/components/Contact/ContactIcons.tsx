@@ -1,3 +1,6 @@
+'use client';
+
+import { useEnglish } from '@/components/Template/Language';
 import data, { profiles } from '@/data/contact';
 
 interface ContactIconsProps {
@@ -10,23 +13,22 @@ export default function ContactIcons({
   includeEmail = true,
   labelled = false,
 }: ContactIconsProps) {
+  const english = useEnglish();
+  const warning = english ? ' (opens in a new tab)' : '（在新分頁開啟）';
   return (
     <ul className={labelled ? 'icons icons--labelled' : 'icons'}>
       {(includeEmail ? data : profiles).map((s) => {
         // A mailto: hands off to a mail client, so it neither opens a tab nor
         // needs the warning.
         const isMailto = s.link.startsWith('mailto:');
+        const label = isMailto && english ? 'Email' : s.label;
 
         return (
           <li key={s.label}>
             <a
               href={s.link}
               aria-label={
-                labelled
-                  ? undefined
-                  : isMailto
-                    ? s.label
-                    : `${s.label} (opens in new tab)`
+                labelled ? undefined : isMailto ? label : label + warning
               }
               {...(isMailto
                 ? {}
@@ -42,10 +44,8 @@ export default function ContactIcons({
               </svg>
               {labelled && (
                 <>
-                  {s.label}
-                  {!isMailto && (
-                    <span className="sr-only"> (opens in new tab)</span>
-                  )}
+                  {label}
+                  {!isMailto && <span className="sr-only">{warning}</span>}
                 </>
               )}
             </a>

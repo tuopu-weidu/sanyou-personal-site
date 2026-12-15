@@ -1,3 +1,4 @@
+import { Localized } from '@/components/Template/Language';
 import TableRow, { type StatRow } from './TableRow';
 
 /**
@@ -12,10 +13,10 @@ export default function Table({ data }: { data: readonly StatRow[] }) {
         <thead className="sr-only" role="rowgroup">
           <tr role="row">
             <th scope="col" role="columnheader">
-              Statistic
+              <Localized en="Metric">統計項目</Localized>
             </th>
             <th scope="col" role="columnheader">
-              Value
+              <Localized en="Value">數值</Localized>
             </th>
           </tr>
         </thead>

@@ -9,8 +9,6 @@ import {
   AUTHOR_NAME,
   canonicalPostUrl,
   SITE_DESCRIPTION,
-  SITE_IMAGE_DIMENSIONS,
-  SITE_IMAGE_PATH,
   SITE_URL,
 } from '@/lib/utils';
 
@@ -28,13 +26,12 @@ export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const BLOG_ID = `${SITE_URL}/writing/#blog`;
 
-const SITE_LANGUAGE = 'en-US';
-const SITE_IMAGE = `${SITE_URL}${SITE_IMAGE_PATH}`;
+const SITE_LANGUAGE = 'zh-Hant';
 export const HOME_URL = `${SITE_URL}/`;
 
 // Shared so the /writing metadata and the Blog node stay in sync.
 export const WRITING_DESCRIPTION =
-  'Articles on AI security, LLM red teaming, and trust & safety.';
+  '按日期整理的個人每日日誌與工作紀錄。';
 
 type SchemaNode = Record<string, unknown>;
 
@@ -52,18 +49,6 @@ const WEBSITE_REF = { '@id': WEBSITE_ID };
 /** Reference to the canonical Blog node. */
 const BLOG_REF = { '@id': BLOG_ID };
 
-/** The portrait, under an `@id` of its own for each node that shows it. */
-function portraitImage(id: string): SchemaNode {
-  return {
-    '@type': 'ImageObject',
-    '@id': `${SITE_URL}/#${id}`,
-    url: SITE_IMAGE,
-    width: SITE_IMAGE_DIMENSIONS.width,
-    height: SITE_IMAGE_DIMENSIONS.height,
-    caption: AUTHOR_NAME,
-  };
-}
-
 /**
  * The canonical Person entity. Emitted site-wide so every page anchors to the
  * same node; other nodes reference it via {@link PERSON_REF} instead of
@@ -73,20 +58,14 @@ export function personNode(): SchemaNode {
   const socialLinks = profiles.map((item) => item.link);
   const currentJob = currentPosition(work);
 
-  const [givenName, ...familyParts] = AUTHOR_NAME.split(' ');
-  const familyName = familyParts.join(' ');
-
   return {
     '@type': 'Person',
     '@id': PERSON_ID,
     name: AUTHOR_NAME,
-    givenName,
-    familyName,
     url: HOME_URL,
-    image: portraitImage('person-image'),
     description: SITE_DESCRIPTION,
     ...(currentJob && { jobTitle: currentJob.position }),
-    email: profile.email,
+    ...(profile.email ? { email: profile.email } : {}),
     sameAs: socialLinks,
     ...(currentJob && {
       worksFor: {
@@ -113,11 +92,10 @@ export function websiteNode(): SchemaNode {
     '@id': WEBSITE_ID,
     url: HOME_URL,
     name: AUTHOR_NAME,
-    alternateName: ['mldangelo.com', 'mldangelo'],
+    alternateName: [profile.brand],
     description: SITE_DESCRIPTION,
     inLanguage: SITE_LANGUAGE,
     publisher: PERSON_REF,
-    image: portraitImage('website-image'),
   };
 }
 
@@ -181,7 +159,7 @@ export function sectionPageNodes(
   return [
     buildPage({ url, name, description, hasBreadcrumb: true }),
     breadcrumbNode(url, [
-      { name: 'Home', url: HOME_URL },
+      { name: '首頁', url: HOME_URL },
       { name, url },
     ]),
   ];
@@ -218,7 +196,7 @@ export function blogNode(dateModified?: string): SchemaNode {
     '@id': BLOG_ID,
     isPartOf: WEBSITE_REF,
     mainEntityOfPage: { '@id': `${SITE_URL}/writing/#webpage` },
-    name: `${AUTHOR_NAME}'s Writing`,
+    name: `${AUTHOR_NAME}的每日日誌`,
     description: WRITING_DESCRIPTION,
     inLanguage: SITE_LANGUAGE,
     ...(dateModified ? { dateModified } : {}),

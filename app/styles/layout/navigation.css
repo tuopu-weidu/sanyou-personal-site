@@ -15,17 +15,25 @@
 .site-logo {
   display: flex;
   align-items: center;
-  min-width: 44px;
+  gap: 0.75rem;
+  min-width: 0;
   min-height: 44px;
 }
 
-.logo-text {
-  font-family: var(--font-display);
-  font-size: var(--text-xl);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-fg-bold);
-  letter-spacing: var(--tracking-display);
-  line-height: 1;
+.logo-image {
+  display: block;
+  flex-shrink: 0;
+  width: auto;
+  height: 1.625rem;
+  max-width: min(9.5rem, 100%);
+  object-fit: contain;
+}
+
+@container (width < 5.5rem) {
+  .logo-image {
+    height: 1.375rem;
+    max-width: 100%;
+  }
 }
 
 /* The line height leaves room for the descender an ellipsis would clip. */
@@ -46,13 +54,9 @@
    under the homepage hero, which sets the name at display size. CSS decides
    rather than the pathname, which GitHub Pages also reports as `/index.html`
    for that page. */
-@container (min-width: 9rem) {
+@container (min-width: 14rem) {
   :root:not(:has(.hero)) .logo-name {
     display: block;
-  }
-
-  :root:not(:has(.hero)) .logo-text {
-    display: none;
   }
 }
 
@@ -124,7 +128,25 @@
   left: 12px;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: clamp(0px, 1vw, 0.5rem);
+}
+
+.language-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 0.25rem;
+  font-family: var(--font-display);
+  font-size: var(--text-ui);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.25;
+  white-space: nowrap;
+  color: var(--color-fg);
+  cursor: pointer;
+}
+
+.language-toggle:hover,
+.language-toggle:focus-visible {
+  color: var(--color-accent);
 }
 
 /* Theme Toggle — one control cycling light / dark / system.
@@ -152,6 +174,7 @@
    in header.css: at equal specificity the gate would be decided by @import
    order alone. The desktop layout hides the whole hamburger container below;
    this gate only hides the inactive button when scripts have not run. */
+:root:not([data-theme-choice]) .language-toggle,
 :root:not([data-theme-choice]) .theme-toggle {
   display: none;
 }
@@ -198,6 +221,7 @@
 
     /* The brand's twin, even when no JavaScript means no theme control. */
     .nav-actions {
+      min-width: max-content;
       flex: 1 1 0;
       justify-content: flex-end;
     }

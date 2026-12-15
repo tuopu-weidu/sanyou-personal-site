@@ -1,12 +1,65 @@
-import { describe, expect, it } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import type { ReactNode } from 'react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import courses from '@/data/resume/courses';
 import degrees from '@/data/resume/degrees';
 import work from '@/data/resume/work';
+import { RESUME_JSON_PATH } from '@/lib/resumeJson';
+import ResumePage from '../resume/page';
 
-// Job and degree links are printed as text, and course links remain PDF
-// annotations, so all three need destinations that still mean something on paper.
+const language = vi.hoisted(() => ({ english: false }));
+
+vi.mock('@/components/Template/Language', () => ({
+  Localized: ({ en, children }: { en: ReactNode; children: ReactNode }) =>
+    language.english ? en : children,
+  useEnglish: () => language.english,
+}));
+
+beforeEach(() => {
+  language.english = false;
+});
+
+// Identifying links must still mean something in a printed document.
 describe('resume link data', () => {
+  it('translates the learning resume and printed name while identifying the Chinese JSON download', () => {
+    language.english = true;
+    const print = vi.spyOn(window, 'print').mockImplementation(() => {});
+    const { container } = render(<ResumePage />);
+
+    expect(
+      screen.getByRole('heading', { name: /Learning resume Haoyang Wang/ }),
+    ).toBeVisible();
+    expect(
+      screen.getByText(
+        /I’m Haoyang Wang \(SanYou\), a high school student and software developer/,
+      ),
+    ).toBeVisible();
+    expect(
+      screen.getByRole('navigation', { name: 'Resume sections' }),
+    ).toBeVisible();
+    expect(
+      screen.getByRole('link', { name: 'Learning interests' }),
+    ).toHaveAttribute('href', '#learning');
+    expect(
+      screen.getByRole('heading', { name: 'Learning interests' }),
+    ).toBeVisible();
+    const json = screen.getByRole('link', {
+      name: 'Resume in JSON format (Traditional Chinese)',
+    });
+    expect(json).toHaveTextContent('JSON (Chinese)');
+    expect(json).toHaveAttribute('href', `..${RESUME_JSON_PATH}`);
+    expect(json).toHaveAttribute('hreflang', 'zh-Hant');
+    expect(container.querySelector('style')?.textContent).toContain(
+      'content:"Haoyang Wang"',
+    );
+    expect(container.textContent).not.toMatch(/[\u3400-\u9fff]/);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Print / PDF' }));
+    expect(print).toHaveBeenCalledOnce();
+    print.mockRestore();
+  });
+
   it('gives every company, school and course a lasting absolute URL', () => {
     for (const link of [
       ...work.map((job) => job.url),
@@ -14,62 +67,26 @@ describe('resume link data', () => {
       ...courses.map((course) => course.link),
     ]) {
       const url = new URL(link);
-
       expect(['http:', 'https:']).toContain(url.protocol);
       expect(url.hostname).not.toBe('');
-      // A `jsessionid` is bound to a server session that has expired.
       expect(link.toLowerCase()).not.toContain('jsessionid');
     }
   });
 
-  // Retired company domains may be unregistered or hijacked.
-  it.each([
-    ['Arthena', 'https://www.ycombinator.com/companies/arthena'],
-    [
-      'Planetary Resources',
-      'https://en.wikipedia.org/wiki/Planetary_Resources',
-    ],
-  ])('uses a stable destination for retired company %s', (name, expected) => {
-    expect(work.find((position) => position.name === name)?.url).toBe(expected);
-  });
+  it('includes the confirmed email in the printable learning profile alongside the JSON export', () => {
+    render(<ResumePage />);
 
-  // An old class site is often an archived offering under a title the catalogue
-  // has since retired, so a title and its link must come from the same record.
-  it.each([
-    [
-      'CME 302',
-      'Numerical Linear Algebra',
-      'https://bulletin.stanford.edu/courses/1057521',
-    ],
-    [
-      'CME 306',
-      'Computational Methods of Applied Mathematics',
-      'https://bulletin.stanford.edu/courses/1174062',
-    ],
-    [
-      'CME 307',
-      'Optimization',
-      'https://bulletin.stanford.edu/courses/1045842',
-    ],
-    [
-      'CME 308',
-      'Stochastic Methods in Engineering',
-      'https://web.stanford.edu/class/cme308/',
-    ],
-    [
-      'CS 131',
-      'Computer Vision: Foundations and Applications',
-      'https://bulletin.stanford.edu/courses/2149051',
-    ],
-    [
-      'CS 265',
-      'Randomized Algorithms and Probabilistic Analysis',
-      'https://web.stanford.edu/class/cs265/',
-    ],
-  ])('keeps %s aligned with its Stanford record', (number, title, link) => {
-    expect(courses.find((course) => course.number === number)).toMatchObject({
-      title,
-      link,
-    });
+    expect(screen.getByRole('button', { name: /列印/ })).toBeVisible();
+    expect(screen.getByRole('link', { name: 'JSON 格式履歷' })).toHaveAttribute(
+      'href',
+      `..${RESUME_JSON_PATH}`,
+    );
+    expect(
+      screen.getByRole('link', {
+        name: 'dannie.nex@hotmail.com',
+        hidden: true,
+      }),
+    ).toHaveAttribute('href', 'mailto:dannie.nex@hotmail.com');
+    expect(screen.getByRole('heading', { name: '學習方向' })).toBeVisible();
   });
 });

@@ -1,6 +1,10 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
+import {
+  LanguageProvider,
+  LanguageToggle,
+} from '@/components/Template/Language';
 import type { Project } from '@/data/projects';
 import { withBasePath } from '@/lib/utils';
 import Entry from '../../Projects/Entry';
@@ -29,11 +33,58 @@ function row(container: HTMLElement): HTMLElement {
 }
 
 describe('Entry', () => {
+  it('switches project copy, link names, dates, and ongoing labels together', () => {
+    const previousLanguage = window.localStorage.getItem('language');
+    window.localStorage.removeItem('language');
+    try {
+      render(
+        <LanguageProvider>
+          <LanguageToggle />
+          <Entry
+            data={{
+              ...base,
+              ongoing: true,
+              en: {
+                title: 'English platform',
+                subtitle: 'Software concept',
+                desc: 'A planned software tool.',
+              },
+            }}
+          />
+        </LanguageProvider>,
+      );
+
+      fireEvent.click(
+        screen.getByRole('button', { name: 'Switch to English' }),
+      );
+
+      expect(
+        screen.getByRole('link', {
+          name: 'English platform (opens in a new tab)',
+        }),
+      ).toHaveAttribute('href', base.link);
+      expect(screen.getByText('Software concept')).toBeInTheDocument();
+      expect(screen.getByText('A planned software tool.')).toBeInTheDocument();
+      expect(screen.getByText('Jul 2024')).toBeInTheDocument();
+      expect(screen.getByText('Present')).toBeInTheDocument();
+      expect(screen.queryByText(base.desc)).not.toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole('button', { name: '切換至繁體中文' }));
+      expect(
+        screen.getByRole('link', { name: 'Test Platform（在新分頁開啟）' }),
+      ).toBeInTheDocument();
+      expect(screen.getByText('至今')).toBeInTheDocument();
+    } finally {
+      if (previousLanguage === null) window.localStorage.removeItem('language');
+      else window.localStorage.setItem('language', previousLanguage);
+    }
+  });
+
   it('renders the whole row as one outbound link with a decorative arrow', () => {
     const { container } = render(<Entry data={base} />);
 
     const link = screen.getByRole('link', {
-      name: 'Test Platform (opens in a new tab)',
+      name: 'Test Platform（在新分頁開啟）',
     });
 
     expect(link).toBe(row(container));
@@ -48,7 +99,7 @@ describe('Entry', () => {
     render(<Entry data={{ ...base, title: "Ada's", desc: "It didn't." }} />);
 
     expect(
-      screen.getByRole('link', { name: 'Ada’s (opens in a new tab)' }),
+      screen.getByRole('link', { name: 'Ada’s（在新分頁開啟）' }),
     ).toBeInTheDocument();
     expect(screen.getByText('It didn’t.')).toBeInTheDocument();
   });
@@ -68,8 +119,25 @@ describe('Entry', () => {
     const { container } = render(<Entry data={data} />);
 
     expect(row(container).className).toBe(`project-entry${tier}`);
-    expect(screen.queryByText('Present') !== null).toBe(present);
+    expect(screen.queryByText('至今') !== null).toBe(present);
   });
+
+  it.each([
+    ['exploring', '探索中'],
+    ['archive', '歷史專案'],
+  ] as const)(
+    'shows an undated %s project without inventing a date',
+    (status, label) => {
+      const { container } = render(
+        <Entry
+          data={{ ...base, date: undefined, ongoing: undefined, status }}
+        />,
+      );
+      expect(screen.getByText(label)).toBeInTheDocument();
+      expect(container.querySelector('time')).toBeNull();
+      expect(screen.queryByText('至今')).toBeNull();
+    },
+  );
 
   // The heading beside it names the project.
   it('treats a screenshot as decoration under the base path', () => {

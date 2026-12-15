@@ -6,7 +6,8 @@ import {
   parser,
   RuleType,
 } from 'markdown-to-jsx/react';
-import { Children, type ReactNode } from 'react';
+import { Children, type ReactNode, useMemo } from 'react';
+import { useEnglish } from '@/components/Template/Language';
 import SectionNav from '@/components/Template/SectionNav';
 import { createUniqueHeadingIds } from '@/lib/anchors';
 import { extractLogMarker } from '@/lib/logEntry';
@@ -16,6 +17,7 @@ import { smartQuotes } from '@/lib/typography';
 
 interface AboutContentProps {
   markdown: string;
+  englishMarkdown?: string;
 }
 
 const LOG_VARIANT = 'about-section--log';
@@ -95,12 +97,11 @@ const LOG_MARKDOWN_OPTIONS: MarkdownToJSX.Options = {
  * that is derived case-insensitively, so the deep links hold.
  */
 const sectionVariants: Record<string, string> = {
-  'Some history': LOG_VARIANT,
-  'Travel / geography': LOG_VARIANT,
-  'Fun facts': 'about-section--compact',
-  'I like': 'about-section--compact',
-  'I dream of': 'about-section--compact',
-  'Websites from people I admire': 'about-section--links',
+  歷程: LOG_VARIANT,
+  技術方向: 'about-section--compact',
+  專案與構想: 'about-section--compact',
+  學習與成長: 'about-section--compact',
+  工作方式: 'about-section--compact',
 };
 
 interface AboutChunk {
@@ -125,9 +126,9 @@ function plainText(nodes: MarkdownToJSX.ASTNode[]): string {
  * The page as one parsed document, divided at its top-level headings. Parsing
  * before dividing keeps a `#` line in a code fence or an HTML comment from
  * opening a section, and lets a link use a reference defined in another one.
- * The page opens with `# Intro`, whose content runs unheaded above the rest.
+ * The page opens with `# 簡介`, whose content runs unheaded above the rest.
  */
-function splitAboutMarkdown(markdown: string) {
+function splitAboutMarkdown(markdown: string, introTitle = '簡介') {
   const intro: MarkdownToJSX.ASTNode[] = [];
   const chunks: AboutChunk[] = [];
   let footnotes: MarkdownToJSX.ASTNode | undefined;
@@ -144,7 +145,7 @@ function splitAboutMarkdown(markdown: string) {
     }
     if (node.type === RuleType.heading && node.level === 1) {
       const title = plainText(node.children).trim();
-      if (chunks.length > 0 || title !== 'Intro') {
+      if (chunks.length > 0 || title !== introTitle) {
         chunks.push({ title, nodes: [] });
       }
     } else {
@@ -171,8 +172,30 @@ function splitAboutMarkdown(markdown: string) {
   return { intro, sections };
 }
 
-export default function AboutContent({ markdown }: AboutContentProps) {
-  const { intro, sections } = splitAboutMarkdown(markdown);
+export default function AboutContent({
+  markdown,
+  englishMarkdown,
+}: AboutContentProps) {
+  const english = useEnglish();
+  const chineseContent = useMemo(
+    () => splitAboutMarkdown(markdown),
+    [markdown],
+  );
+  const englishContent = useMemo(() => {
+    if (!english || !englishMarkdown) return chineseContent;
+    const translated = splitAboutMarkdown(englishMarkdown, 'Introduction');
+    return {
+      intro: translated.intro,
+      // Both translations share the authored section order. Public fragments
+      // and layout variants always come from the Chinese source.
+      sections: translated.sections.map((section, index) => ({
+        ...section,
+        id: chineseContent.sections[index].id,
+        variant: chineseContent.sections[index].variant,
+      })),
+    };
+  }, [chineseContent, english, englishMarkdown]);
+  const { intro, sections } = english ? englishContent : chineseContent;
 
   return (
     <article className="about-content">
@@ -181,7 +204,7 @@ export default function AboutContent({ markdown }: AboutContentProps) {
       ) : null}
       {sections.length > 0 ? (
         <SectionNav
-          label="About sections"
+          label={english ? 'About me sections' : '關於我的章節'}
           className="about-section-nav"
           sections={sections}
         />

@@ -27,6 +27,22 @@
       "style": "normal",
       "url": "https://fonts.gstatic.com/s/newsreader/v26/cY9qfjOCX1hbuyalUrK49dLac06G1ZGsZBtoBCzBDXXD9JVF438weI_ADA.ttf",
       "sha256": "b8f5e0a8bdd6a12c722ca5635d9da87e77ccbb2d0172112e34e00c4e55f2cd5a"
+    },
+    {
+      "name": "Chinese",
+      "family": "Noto Sans TC",
+      "weight": 400,
+      "style": "normal",
+      "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/165c01b46ea533872e002e0785ff17e44f6d97d8/Sans/SubsetOTF/TC/NotoSansTC-Regular.otf",
+      "sha256": "5bab0cb3c1cf89dde07c4a95a4054b195afbcfe784d69d75c340780712237537"
+    },
+    {
+      "name": "Chinese",
+      "family": "Noto Sans TC",
+      "weight": 500,
+      "style": "normal",
+      "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/165c01b46ea533872e002e0785ff17e44f6d97d8/Sans/SubsetOTF/TC/NotoSansTC-Medium.otf",
+      "sha256": "bf206dca0975779bac71cb49a037a364156ca98a0c431b1b7d6b29fb8952ac7e"
     }
   ],
   "renderer": [
@@ -47,12 +63,10 @@
     }
   ],
   "profile": {
-    "name": "Michael D'Angelo",
-    "employer": "OpenAI",
-    "focus": "Promptfoo and other cyber products",
-    "countriesVisited": 55,
-    "computingSince": 1993,
-    "currentCity": "San Francisco"
+    "name": "王浩洋",
+    "brand": "SanYou",
+    "role": "高中生與軟體開發者",
+    "focus": "軟體開發、AI 工具與遊戲開發"
   },
   "colors": {
     "ink": "#292a2e",
@@ -62,100 +76,330 @@
     "accent": "#36559a",
     "hairline": "rgba(35, 39, 46, 0.14)"
   },
-  "generatorDigest": "16f57869958c31e5e4b5d55dd6a61fbb2881f1a7a993119f734e1d429167e1d1",
-  "imageDigest": "c65a73c3f62da10d330e50caae8bc74a1db46489dc83044dc78b96497cfda86a",
+  "generatorDigest": "2ac2d56c0572c3cc6b7ca0fb285641747e80de8379e1460b733f344d3da21c55",
+  "imageDigest": "c3cddd35b0fa23b11f19f0c828e0fdc35cc18d38d0edaa2cac3ec51b59b49628",
   "posts": [
     {
-      "slug": "why-i-mostly-switched-from-claude-code-to-codex-desktop-app",
-      "path": "/og/writing/why-i-mostly-switched-from-claude-code-to-codex-desktop-app.png",
-      "title": "Why I mostly switched from Claude Code to the Codex desktop app",
-      "description": "How the Codex desktop app became my default coding workspace, and where Claude Code still wins.",
-      "date": "2026-07-30",
-      "dateLabel": "July 30, 2026",
+      "slug": "2026-12-16",
+      "path": "/og/writing/2026-12-16.png",
+      "title": "2026-12-16 | SanYou mark drafts",
+      "description": "I iterated on a SanYou wordmark and logo for the site—still drafts, not final brand.",
+      "date": "2026-12-16",
+      "dateLabel": "2026年12月16日",
       "readout": [
         {
-          "label": "Words",
-          "value": "2,619"
+          "label": "字詞數",
+          "value": "82"
         },
         {
-          "label": "Unique external links",
-          "value": "18"
+          "label": "外部連結數",
+          "value": "0"
         },
         {
-          "label": "Reading time",
-          "value": "12 min"
+          "label": "閱讀時間",
+          "value": "1 分鐘"
         }
       ],
-      "imageDigest": "76de75cbb82b825655f000c5705a35fb0148cf6ecec20b995672e1ceadf6104f"
+      "imageDigest": "e45d221003aa71c30fa60f4bd69dd00888ca9bd095226ac3387e7fe96befef00"
     },
     {
-      "slug": "claude-code-outage",
-      "path": "/og/writing/claude-code-outage.png",
-      "title": "Notes on the Claude Code 2.1.0 outage",
-      "description": "A changelog formatting change took down Claude Code. Lessons about parsing human docs as machine data.",
-      "date": "2026-01-08",
-      "dateLabel": "January 8, 2026",
+      "slug": "2026-12-15",
+      "path": "/og/writing/2026-12-15.png",
+      "title": "2026-12-15 | ISIC and site updates",
+      "description": "Research on ISIC from China while I’m in Canada, plus a bunch of updates to my personal site.",
+      "date": "2026-12-15",
+      "dateLabel": "2026年12月15日",
       "readout": [
         {
-          "label": "Words",
-          "value": "433"
+          "label": "字詞數",
+          "value": "395"
         },
         {
-          "label": "Unique external links",
-          "value": "9"
+          "label": "外部連結數",
+          "value": "1"
         },
         {
-          "label": "Reading time",
-          "value": "2 min"
+          "label": "閱讀時間",
+          "value": "2 分鐘"
         }
       ],
-      "imageDigest": "30787e070724f2b59ea911abe423ef9e35bf2ae0c444403a3fe2b581a4459707"
+      "imageDigest": "0901cda08e5a51056d73b3f35068f3df76d9712bae5b5b94b2c56576515633e3"
     },
     {
-      "slug": "eurostar-chatbot-analysis",
-      "path": "/og/writing/eurostar-chatbot-analysis.png",
-      "title": "Notes on the Eurostar chatbot \"vulnerability\" report",
-      "description": "What makes something a vulnerability rather than a hardening opportunity in LLM applications.",
-      "date": "2026-01-05",
-      "dateLabel": "January 5, 2026",
+      "slug": "2026-12-14",
+      "path": "/og/writing/2026-12-14.png",
+      "title": "2026-12-14 | Profile update",
+      "description": "I logged my legal name and birthday, wrestled with a Fedora partition, started CoreNym Digest CLI, opened a Chess Ban PR, and did a deep dive on student discounts.",
+      "date": "2026-12-14",
+      "dateLabel": "2026年12月14日",
       "readout": [
         {
-          "label": "Words",
-          "value": "899"
+          "label": "字詞數",
+          "value": "531"
         },
         {
-          "label": "Unique external links",
-          "value": "10"
+          "label": "外部連結數",
+          "value": "2"
         },
         {
-          "label": "Reading time",
-          "value": "4 min"
+          "label": "閱讀時間",
+          "value": "2 分鐘"
         }
       ],
-      "imageDigest": "cc028e77aa4e6203aa81b3a4287e1882e9935b72ab67d637894b48dde833f293"
+      "imageDigest": "c9eb04383a935e2505ea073f4e0957d02348ab869883cf18c5dde556db8837f8"
     },
     {
-      "slug": "shipping-with-claude-code",
-      "path": "/og/writing/shipping-with-claude-code.png",
-      "title": "What I learned shipping 1,000+ PRs with Claude Code",
-      "description": "Notes from using Claude Code in parallel git worktrees: Plan Mode, ultrathink, verification loops, and Chrome automation.",
-      "date": "2026-01-03",
-      "dateLabel": "January 3, 2026",
+      "slug": "2026-12-13",
+      "path": "/og/writing/2026-12-13.png",
+      "title": "2026-12-13 | Tripsy and year in review",
+      "description": "Fixed my Tripsy recap data, exported Notion toward Obsidian, drafted 2026 review files, and shipped a few side tasks.",
+      "date": "2026-12-13",
+      "dateLabel": "2026年12月13日",
       "readout": [
         {
-          "label": "Words",
-          "value": "2,053"
+          "label": "字詞數",
+          "value": "404"
         },
         {
-          "label": "Unique external links",
-          "value": "19"
+          "label": "外部連結數",
+          "value": "0"
         },
         {
-          "label": "Reading time",
-          "value": "9 min"
+          "label": "閱讀時間",
+          "value": "2 分鐘"
         }
       ],
-      "imageDigest": "9dc19014bf02d4e9b17e5aa5c64e7b2d96e6552486e1402a56ce7f89fb32d70f"
+      "imageDigest": "cf489ec7bf1838f830c0d56ebb4b42df108d4d175de01a93ef037acfab4efa40"
+    },
+    {
+      "slug": "2026-12-12",
+      "path": "/og/writing/2026-12-12.png",
+      "title": "2026-12-12 | Social tools and Notion",
+      "description": "Metricool and social accounts, tracking down a charge, and getting LUCA AI OS scaffolding in Notion.",
+      "date": "2026-12-12",
+      "dateLabel": "2026年12月12日",
+      "readout": [
+        {
+          "label": "字詞數",
+          "value": "172"
+        },
+        {
+          "label": "外部連結數",
+          "value": "0"
+        },
+        {
+          "label": "閱讀時間",
+          "value": "1 分鐘"
+        }
+      ],
+      "imageDigest": "0e7ac9ba7c950f05051811e897ee905f4b5acabd5a6203c68feaabcf5a2bade0"
+    },
+    {
+      "slug": "2026-12-11",
+      "path": "/og/writing/2026-12-11.png",
+      "title": "2026-12-11 | Education and dev planning",
+      "description": "More OSSD/OEO research, longer-range planning, and poking at Blender, Unreal, and Unity for the game I want to build.",
+      "date": "2026-12-11",
+      "dateLabel": "2026年12月11日",
+      "readout": [
+        {
+          "label": "字詞數",
+          "value": "148"
+        },
+        {
+          "label": "外部連結數",
+          "value": "0"
+        },
+        {
+          "label": "閱讀時間",
+          "value": "1 分鐘"
+        }
+      ],
+      "imageDigest": "a9e5781a5b46f3afd3f9f5ed2e0db5528aa15224b1efed46fa1a765cab155ac1"
+    },
+    {
+      "slug": "2026-12-10",
+      "path": "/og/writing/2026-12-10.png",
+      "title": "2026-12-10 | OSSD and game development",
+      "description": "A heavy day on school paths (OSSD/OEO), English, and digging into how I want *Canada Simulator* to work.",
+      "date": "2026-12-10",
+      "dateLabel": "2026年12月10日",
+      "readout": [
+        {
+          "label": "字詞數",
+          "value": "185"
+        },
+        {
+          "label": "外部連結數",
+          "value": "0"
+        },
+        {
+          "label": "閱讀時間",
+          "value": "1 分鐘"
+        }
+      ],
+      "imageDigest": "348e756f252e7095b21821113c6e3293e9861e5a8211ee221f6c96a7e02965c9"
+    },
+    {
+      "slug": "2026-12-09",
+      "path": "/og/writing/2026-12-09.png",
+      "title": "2026-12-09 | Zunyi to Shanghai",
+      "description": "Tripsy has a screenshot for 2026-12-09—Zunyi Xinzhou to Shanghai Pudong.",
+      "date": "2026-12-09",
+      "dateLabel": "2026年12月9日",
+      "readout": [
+        {
+          "label": "字詞數",
+          "value": "42"
+        },
+        {
+          "label": "外部連結數",
+          "value": "0"
+        },
+        {
+          "label": "閱讀時間",
+          "value": "1 分鐘"
+        }
+      ],
+      "imageDigest": "a5dc38d19877d0db81021bca17aeb611acb3b7d7971fe18be381ab87c24d7eaf"
+    },
+    {
+      "slug": "2026-12-08",
+      "path": "/og/writing/2026-12-08.png",
+      "title": "2026-12-08 | Waze and Google",
+      "description": "I was trying to figure out whether Waze belongs to Google and how the product fits under the company.",
+      "date": "2026-12-08",
+      "dateLabel": "2026年12月8日",
+      "readout": [
+        {
+          "label": "字詞數",
+          "value": "49"
+        },
+        {
+          "label": "外部連結數",
+          "value": "0"
+        },
+        {
+          "label": "閱讀時間",
+          "value": "1 分鐘"
+        }
+      ],
+      "imageDigest": "c17e0545c0acf3e9634bb74d285fa797b319968e2f91de18207777100d327480"
+    },
+    {
+      "slug": "2026-11-30",
+      "path": "/og/writing/2026-11-30.png",
+      "title": "2026-11-30 | DeepSeek visual content",
+      "description": "I asked about making or drawing some DeepSeek-themed visuals—that’s all I have saved from that day.",
+      "date": "2026-11-30",
+      "dateLabel": "2026年11月30日",
+      "readout": [
+        {
+          "label": "字詞數",
+          "value": "53"
+        },
+        {
+          "label": "外部連結數",
+          "value": "0"
+        },
+        {
+          "label": "閱讀時間",
+          "value": "1 分鐘"
+        }
+      ],
+      "imageDigest": "a429d1225e422f24d09b0f91c82ca3598ff6e9cb1c3cf054c1e4c1497be53755"
+    },
+    {
+      "slug": "2026-11-25",
+      "path": "/og/writing/2026-11-25.png",
+      "title": "2026-11-25 | Qingdao to Nanchang",
+      "description": "A flight screenshot in my Tripsy trip says 2026-11-25, Qingdao Jiaodong to Nanchang Changbei.",
+      "date": "2026-11-25",
+      "dateLabel": "2026年11月25日",
+      "readout": [
+        {
+          "label": "字詞數",
+          "value": "48"
+        },
+        {
+          "label": "外部連結數",
+          "value": "0"
+        },
+        {
+          "label": "閱讀時間",
+          "value": "1 分鐘"
+        }
+      ],
+      "imageDigest": "934a63e2f5603294cae948cc3dcadd5be2bf647ecc4f51ca04a7d91225188feb"
+    },
+    {
+      "slug": "2026-10-13",
+      "path": "/og/writing/2026-10-13.png",
+      "title": "2026-10-13 | Shanghai trip ends",
+      "description": "Tripsy shows my “China · Shanghai” trip ending today—heading home that day.",
+      "date": "2026-10-13",
+      "dateLabel": "2026年10月13日",
+      "readout": [
+        {
+          "label": "字詞數",
+          "value": "26"
+        },
+        {
+          "label": "外部連結數",
+          "value": "0"
+        },
+        {
+          "label": "閱讀時間",
+          "value": "1 分鐘"
+        }
+      ],
+      "imageDigest": "c047545ef67f07b9473ffec430b07aef4ae65650d59d67f0ba89dbe7dea8f5ae"
+    },
+    {
+      "slug": "2026-09-25",
+      "path": "/og/writing/2026-09-25.png",
+      "title": "2026-09-25 | Shanghai trip starts",
+      "description": "My Tripsy “China · Shanghai” trip starts today—Qingdao Jiaodong to Shanghai Hongqiao on the label.",
+      "date": "2026-09-25",
+      "dateLabel": "2026年9月25日",
+      "readout": [
+        {
+          "label": "字詞數",
+          "value": "45"
+        },
+        {
+          "label": "外部連結數",
+          "value": "0"
+        },
+        {
+          "label": "閱讀時間",
+          "value": "1 分鐘"
+        }
+      ],
+      "imageDigest": "5ed44c1f344e4c583870ccedbf70eb848f641fd496df503025a3d0fb08cd08c9"
+    },
+    {
+      "slug": "2026-04-17",
+      "path": "/og/writing/2026-04-17.png",
+      "title": "2026-04-17 | Top Dimension founded",
+      "description": "In my background notes I have Top Dimension (TPD) down as founded on 2026-04-17—I still need to match that against formal company paperwork.",
+      "date": "2026-04-17",
+      "dateLabel": "2026年4月17日",
+      "readout": [
+        {
+          "label": "字詞數",
+          "value": "79"
+        },
+        {
+          "label": "外部連結數",
+          "value": "0"
+        },
+        {
+          "label": "閱讀時間",
+          "value": "1 分鐘"
+        }
+      ],
+      "imageDigest": "7b0409ae5f7e875a828da5be141cc4fa25eb91f7858b70f6e97032e7b2df3ef2"
     }
   ]
 }

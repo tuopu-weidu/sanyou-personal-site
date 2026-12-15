@@ -1,7 +1,11 @@
 import { AUTHOR_NAME } from '@/lib/utils';
 
+export const ENGLISH_NAME = 'Haoyang Wang';
+export const ENGLISH_ROLE = 'High school student and software developer';
+
 interface Route {
   label: string;
+  en: string;
   path: string;
   index?: boolean;
   primary?: boolean;
@@ -11,35 +15,43 @@ const routes: Route[] = [
   {
     index: true,
     label: AUTHOR_NAME,
+    en: ENGLISH_NAME,
     path: '/',
   },
   {
-    label: 'About',
+    label: '關於',
+    en: 'About',
     path: '/about',
   },
   {
-    label: 'Resume',
+    label: '履歷',
+    en: 'Résumé',
     path: '/resume',
   },
   {
-    label: 'Projects',
+    label: '專案',
+    en: 'Projects',
     path: '/projects',
   },
   {
-    label: 'Writing',
+    label: '每日日誌',
+    en: 'Daily log',
     path: '/writing',
   },
   {
-    label: 'Speaking',
+    label: '分享',
+    en: 'Speaking',
     path: '/speaking',
   },
   {
-    label: 'Stats',
+    label: '統計',
+    en: 'Stats',
     path: '/stats',
     primary: false,
   },
   {
-    label: 'Contact',
+    label: '聯絡',
+    en: 'Contact',
     path: '/contact',
   },
 ];

@@ -3,8 +3,10 @@ import type { Metadata } from 'next';
 import { SchemaGraph } from '@/components/Schema';
 import FragmentHistory from '@/components/Template/FragmentHistory';
 import GoogleAnalytics from '@/components/Template/GoogleAnalytics';
+import { LanguageProvider, Localized } from '@/components/Template/Language';
 import Navigation from '@/components/Template/Navigation';
 import ScrollToTop from '@/components/Template/ScrollToTop';
+import profile from '@/data/profile.json';
 import { sharedOpenGraph, sharedTwitter } from '@/lib/metadata';
 import { MAIN_CONTENT_ID, THEME_SCRIPT_ID } from '@/lib/page-ids';
 import { personNode, websiteNode } from '@/lib/schema';
@@ -75,15 +77,11 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   keywords: [
     AUTHOR_NAME,
-    'OpenAI',
-    'Promptfoo',
-    'Codex Security',
-    'AI security',
-    'application security',
-    'LLM security',
-    'machine learning',
-    'startup founder',
-    'YC',
+    profile.brand,
+    '軟體開發',
+    'AI 工具',
+    '知識管理',
+    '遊戲開發',
   ],
   authors: [{ name: AUTHOR_NAME }],
   creator: AUTHOR_NAME,
@@ -121,7 +119,7 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="en"
+      lang="zh-Hant"
       className={`${inter.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
@@ -147,16 +145,18 @@ export default function RootLayout({
         <SchemaGraph nodes={[websiteNode(), personNode()]} />
       </head>
       <body>
-        {/* First focusable element on the page. The About and Resume pages
+        <LanguageProvider>
+          {/* First focusable element on the page. The About and Resume pages
             are thousands of pixels long, so tabbing past the nav to reach
             content is otherwise the only route in. */}
-        <a href={`#${MAIN_CONTENT_ID}`} className="skip-link">
-          Skip to content
-        </a>
-        <ScrollToTop />
-        <FragmentHistory />
-        <Navigation />
-        {children}
+          <a href={`#${MAIN_CONTENT_ID}`} className="skip-link">
+            <Localized en="Skip to main content">跳至主要內容</Localized>
+          </a>
+          <ScrollToTop />
+          <FragmentHistory />
+          <Navigation />
+          {children}
+        </LanguageProvider>
         <GoogleAnalytics />
       </body>
     </html>

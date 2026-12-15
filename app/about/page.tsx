@@ -2,22 +2,22 @@ import type { Metadata } from 'next';
 
 import AboutContent from '@/components/About/Sections';
 import { SchemaGraph } from '@/components/Schema';
+import { Localized } from '@/components/Template/Language';
 import PageWrapper from '@/components/Template/PageWrapper';
-import { aboutMarkdown } from '@/data/about';
+import { aboutEnglishMarkdown, aboutMarkdown } from '@/data/about';
 import profile from '@/data/profile.json';
 import { createPageMetadata } from '@/lib/metadata';
 import { publishedMarkdown } from '@/lib/published-markdown.mjs';
 import { profilePageNode, sectionPageNodes } from '@/lib/schema';
 import { AUTHOR_NAME } from '@/lib/utils';
 
-const ABOUT_DESCRIPTION = `About ${AUTHOR_NAME}, ${profile.role} at ${profile.employer} and a builder across AI, security, and infrastructure.`;
+const ABOUT_DESCRIPTION = `關於${AUTHOR_NAME}，${profile.role}，探索 Web 開發、AI 工具與互動創作。`;
 
 const pageMetadata = createPageMetadata({
-  title: 'About',
+  title: '關於我',
   description: ABOUT_DESCRIPTION,
   path: '/about/',
 });
-const [firstName, ...lastNames] = AUTHOR_NAME.split(' ');
 
 // The page posts name as their author, so it is a profile, as Open Graph's
 // `article:author` expects.
@@ -26,8 +26,6 @@ export const metadata: Metadata = {
   openGraph: {
     ...pageMetadata.openGraph,
     type: 'profile',
-    firstName,
-    lastName: lastNames.join(' '),
   },
 };
 
@@ -38,15 +36,20 @@ export default function AboutPage() {
         nodes={sectionPageNodes(
           profilePageNode,
           '/about/',
-          'About',
+          '關於我',
           ABOUT_DESCRIPTION,
         )}
       />
       <section className="about-page">
         <header className="about-header">
-          <h1 className="page-title">About</h1>
+          <h1 className="page-title">
+            <Localized en="About me">關於我</Localized>
+          </h1>
         </header>
-        <AboutContent markdown={publishedMarkdown(aboutMarkdown)} />
+        <AboutContent
+          markdown={publishedMarkdown(aboutMarkdown)}
+          englishMarkdown={publishedMarkdown(aboutEnglishMarkdown)}
+        />
       </section>
     </PageWrapper>
   );

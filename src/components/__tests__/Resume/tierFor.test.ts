@@ -18,9 +18,7 @@ describe('tierFor', () => {
 
   it.each([
     ['an intern with the newest date', 'Software Intern', '2027-01-01'],
-    // `new Date('2013-01-01')` is UTC midnight, which getFullYear() reads as
-    // 2012 west of Greenwich. The boundary must not move with the reader.
-    ['the last day of the student era', 'Program Manager', '2012-12-31'],
+    ['a Chinese internship title', '軟體開發實習生', '2027-01-01'],
   ])('steps %s down', (_, title, date) => {
     const entry = role(title, date, date);
 
@@ -31,12 +29,6 @@ describe('tierFor', () => {
     expect(
       tierFor(role('International Director', '2020-01-01', '2024-01-01'), []),
     ).toBe('primary');
-  });
-
-  it('keeps the first day after the student era at full weight', () => {
-    expect(tierFor(role('Engineer', '2010-01-01', '2013-01-01'), [])).toBe(
-      'primary',
-    );
   });
 
   it('keeps a newer part-time side role primary instead of making it lead', () => {

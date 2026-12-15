@@ -67,8 +67,14 @@ describe('share card inputs', () => {
     ).resolves.toEqual([]);
   });
 
+  it('supports an empty writing directory without manufacturing cards', async () => {
+    const root = temporaryRoot();
+    mkdirSync(join(root, 'content', 'writing'), { recursive: true });
+    await expect(readPostCards(root)).resolves.toEqual([]);
+  });
+
   it('formats a date without drifting a day west of Greenwich', () => {
-    expect(formatDate('2026-01-08')).toBe('January 8, 2026');
+    expect(formatDate('2026-01-08')).toBe('2026年1月8日');
   });
 });
 

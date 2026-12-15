@@ -3,16 +3,23 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-import routes from '@/data/routes';
+import profile from '@/data/profile.json';
+import routes, { ENGLISH_NAME } from '@/data/routes';
 import { isActiveRoute } from '@/lib/routes';
 import { smartQuotes } from '@/lib/typography';
-import { AUTHOR_NAME } from '@/lib/utils';
+import { AUTHOR_NAME, withBasePath } from '@/lib/utils';
+
+/** Intrinsic size of `public/images/brand/sanyou-logo.png`. */
+const SITE_LOGO = { width: 1024, height: 341 } as const;
 
 import Hamburger from './Hamburger';
+import { LanguageToggle, useEnglish } from './Language';
 import ThemeToggle from './ThemeToggle';
 
 export default function Navigation() {
   const pathname = usePathname();
+  const english = useEnglish();
+  const name = english ? ENGLISH_NAME : smartQuotes(AUTHOR_NAME);
 
   return (
     <header className="site-header">
@@ -20,14 +27,24 @@ export default function Navigation() {
         <Link
           href="/"
           className="site-logo"
-          aria-label={`${AUTHOR_NAME} — home`}
+          aria-label={`${profile.brand} — ${name} — ${english ? 'Home' : '首頁'}`}
         >
-          <span className="logo-text">md</span>
-          <span className="logo-name">{smartQuotes(AUTHOR_NAME)}</span>
+          <img
+            className="logo-image"
+            src={withBasePath('/images/brand/sanyou-logo.png')}
+            alt={profile.brand}
+            width={SITE_LOGO.width}
+            height={SITE_LOGO.height}
+            decoding="async"
+          />
+          <span className="logo-name">{name}</span>
         </Link>
       </div>
 
-      <nav className="nav-links" aria-label="Primary">
+      <nav
+        className="nav-links"
+        aria-label={english ? 'Main navigation' : '主要導覽'}
+      >
         {routes
           .filter((l) => !l.index && l.primary !== false)
           .map((l) => {
@@ -35,18 +52,19 @@ export default function Navigation() {
 
             return (
               <Link
-                key={l.label}
+                key={l.path}
                 href={l.path}
                 className={`nav-link ${active ? 'active' : ''}`}
                 aria-current={active ? 'page' : undefined}
               >
-                {l.label}
+                {english ? l.en : l.label}
               </Link>
             );
           })}
       </nav>
 
       <div className="nav-actions">
+        <LanguageToggle />
         <ThemeToggle />
         <Hamburger />
       </div>

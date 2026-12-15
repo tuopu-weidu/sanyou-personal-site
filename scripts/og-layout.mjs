@@ -70,7 +70,9 @@ export const WORD_BREAK = 'break-word';
 function advance(text, advances, tracking) {
   let width = 0;
   for (const character of text) {
-    if (/\s/u.test(character)) width += advances.space;
+    if (/\p{Script=Han}|[\u3000-\u303f\uff00-\uffef]/u.test(character))
+      width += 1;
+    else if (/\s/u.test(character)) width += advances.space;
     else if (/\p{Lu}/u.test(character)) width += advances.upper;
     else if (/\p{Nd}/u.test(character)) width += advances.digit;
     else if (/[\p{L}\p{N}]/u.test(character)) width += advances.lower;

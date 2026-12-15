@@ -26,13 +26,19 @@ const CHROME_COLORS = {
   dark: readColorToken(THEME_COLOR_TOKEN, 'dark'),
 } as const;
 
+const themeNames: Record<ThemeChoice, string> = {
+  system: '跟隨系統',
+  light: '淺色',
+  dark: '深色',
+};
+
 function at(choice: ThemeChoice, theme: ResolvedTheme, next: ThemeChoice) {
   return {
     choice,
     theme,
     chrome: CHROME_COLORS[theme],
     stored: choice === 'system' ? null : choice,
-    name: `Theme preference: ${choice}. Switch to ${next}.`,
+    name: `佈景偏好為${themeNames[choice]}。切換至${themeNames[next]}。`,
   };
 }
 
@@ -196,10 +202,12 @@ describe('ThemeToggle', () => {
 
         expect(button).toBeVisible();
         expect(visible).toEqual([choice]);
-        expect(button).toHaveAccessibleName(`Theme preference: ${choice}.`);
+        expect(button).toHaveAccessibleName(
+          `佈景偏好為${themeNames[choice]}。`,
+        );
         // The next step depends on a device the server cannot see, and an
         // `aria-label` would override the one name CSS has left visible.
-        expect(button.outerHTML).not.toMatch(/switch to|aria-label|title=/i);
+        expect(button.outerHTML).not.toMatch(/切換至|aria-label|title=/i);
       },
     );
 

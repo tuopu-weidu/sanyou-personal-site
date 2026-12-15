@@ -3,15 +3,12 @@ import Link from 'next/link';
 
 import { SchemaGraph } from '@/components/Schema';
 import Hero from '@/components/Template/Hero';
+import { Localized } from '@/components/Template/Language';
 import PageWrapper from '@/components/Template/PageWrapper';
+import { ArticleDate, EmptyWriting } from '@/components/Writing/ArticleLabels';
 import { HOME_URL, profilePageNode } from '@/lib/schema';
 import { smartQuotes } from '@/lib/typography';
-import {
-  AUTHOR_NAME,
-  formatDate,
-  SITE_DESCRIPTION,
-  SITE_URL,
-} from '@/lib/utils';
+import { AUTHOR_NAME, SITE_DESCRIPTION, SITE_URL } from '@/lib/utils';
 import { getWritingItems } from '@/lib/writing';
 
 export const metadata: Metadata = {
@@ -35,18 +32,25 @@ export default function HomePage() {
       <section className="home-writing" aria-labelledby="home-writing-title">
         <div className="home-writing-header">
           <h2 id="home-writing-title" className="section-heading">
-            Notes &amp; essays
+            <Localized en="Daily log">每日日誌</Localized>
           </h2>
           <Link href="/writing/" className="home-writing-all">
-            All writing <span aria-hidden="true">→</span>
+            <Localized en="All entries">所有日誌</Localized>{' '}
+            <span aria-hidden="true">→</span>
           </Link>
         </div>
         <div className="home-writing-list">
+          {recentWriting.length === 0 && <EmptyWriting />}
           {recentWriting.map((item) => {
             const content = (
               <>
                 <span className="home-writing-meta">
-                  {formatDate(item.date)} · {item.source}
+                  <ArticleDate date={item.date} /> ·{' '}
+                  {item.isExternal ? (
+                    item.source
+                  ) : (
+                    <Localized en="This site">{item.source}</Localized>
+                  )}
                 </span>
                 <div className="home-writing-copy">
                   <h3>{smartQuotes(item.title)}</h3>
@@ -66,7 +70,11 @@ export default function HomePage() {
                 className="home-writing-item"
               >
                 {content}
-                <span className="sr-only"> (opens in a new tab)</span>
+                <span className="sr-only">
+                  <Localized en=" (opens in a new tab)">
+                    （於新分頁開啟）
+                  </Localized>
+                </span>
               </a>
             ) : (
               <Link

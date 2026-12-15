@@ -1,9 +1,19 @@
 import { afterEach, expect, it, vi } from 'vitest';
 
 import type { WritingEntry } from '@/data/writing';
-import { getAllPosts } from '@/lib/posts';
 import { SITE_URL } from '@/lib/utils';
 import { getWritingItems } from '../writing';
+
+vi.mock('@/lib/posts', () => ({
+  getAllPosts: () => [
+    {
+      slug: 'note',
+      title: '筆記',
+      date: '2026-01-15',
+      description: '學習筆記',
+    },
+  ],
+}));
 
 const data = vi.hoisted(() => ({ entries: [] as WritingEntry[] }));
 vi.mock('@/data/writing', () => ({
@@ -39,11 +49,7 @@ it.each([
     ],
     /lists https:\/\/a\.example\/ twice/,
   ],
-  [
-    "a post's own address",
-    () => [entry(`${SITE_URL}/writing/${getAllPosts()[0]?.slug}/`)],
-    /twice/,
-  ],
+  ["a post's own address", () => [entry(`${SITE_URL}/writing/note/`)], /twice/],
 ])('stops the build on %s', (_, entries, message) => {
   data.entries = entries();
 

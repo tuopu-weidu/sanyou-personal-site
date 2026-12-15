@@ -1,14 +1,14 @@
+'use client';
+
 import Link from 'next/link';
 
 import ContactIcons from '@/components/Contact/ContactIcons';
-import work from '@/data/resume/work';
-import routes from '@/data/routes';
-import { currentPosition } from '@/lib/career';
-import { SOURCE_REPOSITORY } from '@/lib/source-repository';
+import { profiles } from '@/data/contact';
+import profile from '@/data/profile.json';
+import routes, { ENGLISH_NAME, ENGLISH_ROLE } from '@/data/routes';
 import { smartQuotes } from '@/lib/typography';
 import { AUTHOR_NAME } from '@/lib/utils';
-
-import Portrait from './Portrait';
+import { useEnglish } from './Language';
 
 interface FooterProps {
   /** Only the site's routes: for a page that already shows the rest. */
@@ -16,17 +16,17 @@ interface FooterProps {
 }
 
 export default function Footer({ linksOnly = false }: FooterProps) {
-  const current = currentPosition(work);
-
-  // Every route, including the ones the header leaves out. Without scripts it
-  // is the only way around the site on a phone, whose menu needs them.
+  const english = useEnglish();
   const siteLinks = (
-    <nav className="footer-links" aria-label="Site">
+    <nav
+      className="footer-links"
+      aria-label={english ? 'Site navigation' : '網站導覽'}
+    >
       {routes
         .filter((route) => !route.index)
         .map((route) => (
           <Link key={route.path} href={route.path}>
-            {route.label}
+            {english ? route.en : route.label}
           </Link>
         ))}
     </nav>
@@ -44,31 +44,32 @@ export default function Footer({ linksOnly = false }: FooterProps) {
     <footer className="site-footer-new">
       <div className="footer-content">
         <div className="footer-identity">
-          <Link href="/" className="footer-avatar">
-            <Portrait width={80} height={80} />
-          </Link>
           <div className="footer-info">
-            <span className="footer-name">{smartQuotes(AUTHOR_NAME)}</span>
-            {current ? (
-              <p className="footer-role">{`${current.position} at ${current.name}`}</p>
-            ) : null}
+            <span className="footer-name">
+              {english ? ENGLISH_NAME : smartQuotes(AUTHOR_NAME)} ·{' '}
+              {profile.brand}
+            </span>
+            <p className="footer-role">
+              {english ? ENGLISH_ROLE : profile.role}
+            </p>
             <p className="footer-copyright">
               &copy; {new Date().getFullYear()} ·{' '}
               <a
-                href={`https://github.com/${SOURCE_REPOSITORY}`}
+                href="https://github.com/mldangelo/personal-site"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Source
-                <span className="sr-only"> (opens in new tab)</span>
+                {english ? 'Website template' : '網站範本來源'}
+                <span className="sr-only">
+                  {english ? ' (opens in a new tab)' : '（於新分頁開啟）'}
+                </span>
               </a>
             </p>
           </div>
         </div>
-
         <div className="footer-right">
           {siteLinks}
-          <ContactIcons />
+          {profiles.length > 0 && <ContactIcons includeEmail={false} />}
         </div>
       </div>
     </footer>

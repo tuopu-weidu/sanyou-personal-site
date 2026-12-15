@@ -84,12 +84,11 @@ await requireSharp();
  * makes a later edit to a published post require regeneration.
  */
 const READOUT = [
-  { label: 'Countries visited', value: String(profile.countriesVisited) },
-  { label: 'Computing since', value: String(profile.computingSince) },
-  { label: 'Based in', value: profile.currentCity },
+  { label: '網站開發', value: 'Next.js / Vue' },
+  { label: '後端開發', value: 'Python / Node.js' },
+  { label: '遊戲與創作', value: 'Godot / Blender' },
 ];
 
-const [FIRST_NAME, ...REST_OF_NAME] = profile.name.split(' ');
 const AUTHOR = profile.name.replace("'", '’');
 
 function readoutCell(cell, index) {
@@ -109,8 +108,9 @@ function readoutCell(cell, index) {
       'span',
       {
         style: {
-          fontFamily: 'Mono',
+          fontFamily: 'Mono, Chinese',
           fontSize: 17,
+          lineHeight: '22px',
           letterSpacing: '0.14em',
           textTransform: 'uppercase',
           color: graphite,
@@ -121,7 +121,14 @@ function readoutCell(cell, index) {
     ),
     h(
       'span',
-      { style: { fontFamily: 'Mono', fontSize: 30, color: ink } },
+      {
+        style: {
+          fontFamily: 'Mono, Chinese',
+          fontSize: 26,
+          lineHeight: '40px',
+          color: ink,
+        },
+      },
       cell.value,
     ),
   );
@@ -154,7 +161,12 @@ function cardShell(readout, ...children) {
     h(
       'div',
       {
-        style: { display: 'flex', borderTop: `${READOUT_RULE}px solid ${ink}` },
+        style: {
+          display: 'flex',
+          height: size.height - readoutTop(size),
+          flexShrink: 0,
+          borderTop: `${READOUT_RULE}px solid ${ink}`,
+        },
       },
       ...readout.map(readoutCell),
     ),
@@ -167,7 +179,7 @@ function monoLine(lead, trail, style = {}) {
     'div',
     {
       style: {
-        fontFamily: 'Mono',
+        fontFamily: 'Mono, Chinese',
         fontSize: 25,
         letterSpacing: '0.02em',
         color: graphite,
@@ -189,11 +201,11 @@ function siteCard() {
       'div',
       {
         style: {
-          fontFamily: 'Display',
+          fontFamily: 'Display, Chinese',
           fontSize: 128,
           fontWeight: 500,
           letterSpacing: '-0.045em',
-          lineHeight: 0.92,
+          lineHeight: 1.2,
           color: ink,
           display: 'flex',
           flexDirection: 'column',
@@ -202,10 +214,24 @@ function siteCard() {
           wordBreak: WORD_BREAK,
         },
       },
-      h('span', {}, FIRST_NAME),
-      h('span', {}, REST_OF_NAME.join(' ').replace("'", '’')),
+      h('span', {}, AUTHOR),
     ),
-    monoLine(profile.employer, profile.focus, { marginTop: 34 }),
+    monoLine(profile.brand, profile.role, { marginTop: 28 }),
+    h(
+      'div',
+      {
+        style: {
+          fontFamily: 'Body, Chinese',
+          fontSize: 26,
+          lineHeight: 1.5,
+          color: body,
+          marginTop: 24,
+          maxWidth: DESCRIPTION_WIDTH,
+          wordBreak: WORD_BREAK,
+        },
+      },
+      profile.focus,
+    ),
   );
 }
 
@@ -226,7 +252,7 @@ function postCard(post) {
       {
         style: {
           marginTop: TITLE_GAP,
-          fontFamily: 'Display',
+          fontFamily: 'Display, Chinese',
           fontSize: titleFontSize(post, size),
           fontWeight: 500,
           letterSpacing: `${TITLE_TRACKING}em`,
@@ -246,7 +272,7 @@ function postCard(post) {
         style: {
           marginTop: DESCRIPTION_GAP,
           maxWidth: DESCRIPTION_WIDTH,
-          fontFamily: 'Body',
+          fontFamily: 'Body, Chinese',
           fontSize: DESCRIPTION_SIZE,
           lineHeight: DESCRIPTION_LINE_HEIGHT,
           color: body,
@@ -259,7 +285,7 @@ function postCard(post) {
   );
 }
 
-// The three type roles are fetched once and reused for every card. The URLs are
+// The type roles and Chinese fallbacks are fetched once for every card. The URLs are
 // versioned and the bytes checksummed, so this network read cannot silently
 // choose a newer font revision.
 const fonts = await Promise.all(fontSources.map(loadFont));
@@ -319,11 +345,12 @@ const rendered = [
       text: [
         '—',
         AUTHOR,
-        profile.employer,
+        profile.brand,
+        profile.role,
         profile.focus,
         ...readoutText(READOUT),
       ],
-      remedy: 'shorten the name, employer, or focus in src/data/profile.json',
+      remedy: 'shorten the name, role, or focus in src/data/profile.json',
     }),
   },
 ];

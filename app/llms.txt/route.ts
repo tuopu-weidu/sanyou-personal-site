@@ -10,7 +10,7 @@ import { metadata as projects } from '../projects/page';
 import { metadata as resume } from '../resume/page';
 import { metadata as speaking } from '../speaking/page';
 import { metadata as stats } from '../stats/page';
-import { metadata as writing } from '../writing/page';
+import { metadata as writing } from '../writing/WritingIndex';
 
 export const dynamic = 'force-static';
 
@@ -66,23 +66,23 @@ export function GET() {
 
 > ${SITE_DESCRIPTION}
 
-Every page is static HTML. The résumé is also published as JSON Resume, and the writing as an RSS feed.
+所有頁面皆為靜態 HTML。履歷另提供 JSON Resume 格式，每日日誌提供 RSS 訂閱。
 
-## Pages
+## 頁面
 
 ${pages.join('\n')}
 
-## Writing
+## 每日日誌
 
 ${posts.join('\n')}
 
-## Data
+## 資料
 
-${entry('Résumé as JSON Resume', RESUME_JSON_URL, 'The résumé in the JSON Resume v1.0.0 schema')}
-${entry('RSS feed', `${SITE_URL}/feed.xml`, 'Posts and articles, newest first')}
-${entry('Sitemap', `${SITE_URL}/sitemap.xml`)}
+${entry('JSON 履歷', RESUME_JSON_URL, 'JSON Resume v1.0.0 格式的履歷')}
+${entry('RSS 訂閱', `${SITE_URL}/feed.xml`, '依時間排序的每日日誌')}
+${entry('網站地圖', `${SITE_URL}/sitemap.xml`)}
 
-## Optional
+## 站外文章
 
 ${elsewhere.join('\n')}
 `;

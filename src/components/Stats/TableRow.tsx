@@ -48,7 +48,7 @@ export default function TableRow({ label, link, linkLabel, value }: StatRow) {
         {link ? (
           <a className="stat-table-link" href={link}>
             {value}
-            <span className="sr-only">{`, ${label}${linkLabel ? `: ${linkLabel}` : ''}`}</span>
+            <span className="sr-only">{`，${label}${linkLabel ? `，${linkLabel}` : ''}`}</span>
           </a>
         ) : (
           value

@@ -1,8 +1,5 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
-import courses from '@/data/resume/courses';
-import degrees from '@/data/resume/degrees';
-import work from '@/data/resume/work';
 import { buildJsonResume, toPlainText } from '@/lib/resumeJson';
 
 const resume = buildJsonResume();
@@ -33,63 +30,23 @@ describe('toPlainText', () => {
 });
 
 describe('json resume document', () => {
-  // The page says which role runs alongside the main one, and so does this.
-  it('marks the part-time role as one', () => {
-    expect(
-      resume.work
-        .filter((position) => position.commitment === 'part-time')
-        .map((position) => position.name),
-    ).toEqual(
-      work
-        .filter((position) => position.commitment === 'part-time')
-        .map((position) => position.name),
-    );
-    expect(
-      resume.work.some((position) => position.commitment === 'part-time'),
-    ).toBe(true);
-  });
-
-  it('splits the degree string into studyType and area', () => {
-    expect(resume.education[0]).toMatchObject({
-      institution: 'Stanford University',
-      studyType: 'M.S.',
-      area: 'Computational and Mathematical Engineering (ICME)',
-      endDate: '2016',
-    });
-  });
-
-  // Cardinality across the whole document: per-entry assertions never look at a
-  // duplicate. A school whose name contains another's is the case the real data
-  // cannot express, and joining by containment would double every course.
-  it('files each course under exactly one degree', async () => {
-    vi.resetModules();
-    vi.doMock('@/data/resume/degrees', () => ({
-      default: [
-        ...degrees,
-        {
-          school: 'Stanford University Graduate School of Business',
-          degree: 'M.B.A.',
-          link: 'https://gsb.stanford.edu',
-          year: 2018,
-        },
-      ],
-    }));
-
-    try {
-      const { buildJsonResume: buildWithSecondSchool } = await import(
-        '@/lib/resumeJson'
-      );
-      const { education } = buildWithSecondSchool();
-
-      expect(education).toHaveLength(degrees.length + 1);
-      expect(education.flatMap((entry) => entry.courses ?? [])).toHaveLength(
-        courses.length,
-      );
-      // A school with no courses carries none, rather than an empty array.
-      expect(education.at(-1)).not.toHaveProperty('courses');
-    } finally {
-      vi.doUnmock('@/data/resume/degrees');
-      vi.resetModules();
-    }
+  it('publishes the learning profile without unverified credentials or contact details', () => {
+    expect(resume.basics.name).toBe('王浩洋');
+    expect(resume.basics.email).toBe('dannie.nex@hotmail.com');
+    expect(resume.basics).not.toHaveProperty('location');
+    expect(resume.basics.profiles).toEqual([
+      {
+        network: 'GitHub',
+        username: 'tuopu-weidu',
+        url: 'https://github.com/tuopu-weidu',
+      },
+      {
+        network: 'X',
+        username: 'wnghoshui3',
+        url: 'https://x.com/wnghoshui3',
+      },
+    ]);
+    expect(resume.work).toEqual([]);
+    expect(resume.education).toEqual([]);
   });
 });

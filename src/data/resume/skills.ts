@@ -3,118 +3,44 @@ export interface Skill {
   competency: number;
   category: string[];
 }
-
-const skills: Skill[] = [
-  // Languages
+// 知識庫記錄的技術接觸方向。統一標為學習中，不推定熟練程度。
+export const skills: Skill[] = [
+  { title: 'HTML / CSS / JavaScript', competency: 1, category: ['Web 開發'] },
+  { title: 'Next.js / Vue / Vite', competency: 1, category: ['Web 開發'] },
   {
-    title: 'Python',
-    competency: 5,
-    category: ['Languages'],
+    title: 'Node.js / Python / FastAPI',
+    competency: 1,
+    category: ['後端開發'],
   },
   {
-    title: 'TypeScript',
-    competency: 5,
-    category: ['Languages'],
+    title: 'Godot / Unreal Engine / Blender',
+    competency: 1,
+    category: ['遊戲與 3D'],
   },
   {
-    title: 'SQL',
-    competency: 4,
-    category: ['Databases'],
-  },
-  // AI & LLM
-  {
-    title: 'AI Agents',
-    competency: 5,
-    category: ['ML Engineering'],
+    title: 'Git / GitHub / 部署 / DevOps',
+    competency: 1,
+    category: ['開發與部署'],
   },
   {
-    title: 'LLM Evaluation',
-    competency: 5,
-    category: ['ML Engineering'],
+    title: 'AI Agent / MCP / 本地模型',
+    competency: 1,
+    category: ['AI 與自動化'],
   },
-  {
-    title: 'AI Red Teaming',
-    competency: 5,
-    category: ['ML Engineering'],
-  },
-  {
-    title: 'LLM APIs',
-    competency: 5,
-    category: ['ML Engineering'],
-  },
-  {
-    title: 'RAG',
-    competency: 4,
-    category: ['ML Engineering'],
-  },
-  {
-    title: 'Prompt Engineering',
-    competency: 4,
-    category: ['ML Engineering'],
-  },
-  {
-    title: 'Vector Databases',
-    competency: 4,
-    category: ['Databases'],
-  },
-  {
-    title: 'PyTorch',
-    competency: 4,
-    category: ['ML Engineering'],
-  },
-  {
-    title: 'Pandas',
-    competency: 5,
-    category: ['ML Engineering'],
-  },
-  // Web Development
-  {
-    title: 'Node.js',
-    competency: 5,
-    category: ['Web Development'],
-  },
-  {
-    title: 'FastAPI',
-    competency: 4,
-    category: ['Web Development'],
-  },
-  {
-    title: 'Next.js',
-    competency: 3,
-    category: ['Web Development'],
-  },
-  // Databases
-  {
-    title: 'PostgreSQL',
-    competency: 4,
-    category: ['Databases'],
-  },
-  {
-    title: 'Redis',
-    competency: 3,
-    category: ['Databases'],
-  },
-  // Infrastructure
-  {
-    title: 'AWS',
-    competency: 4,
-    category: ['Infrastructure'],
-  },
-  {
-    title: 'Docker',
-    competency: 4,
-    category: ['Infrastructure'],
-  },
-  {
-    title: 'Kubernetes',
-    competency: 3,
-    category: ['Infrastructure'],
-  },
-  {
-    title: 'Observability',
-    competency: 4,
-    category: ['Infrastructure'],
-  },
+  { title: '知識庫 / AI 輔助開發', competency: 1, category: ['AI 與自動化'] },
 ];
 
-export { skills };
+// Display translations only. The JSON resume continues to publish the source.
+export const SKILL_CATEGORIES_EN: Readonly<Record<string, string>> = {
+  'Web 開發': 'Web development',
+  後端開發: 'Backend development',
+  '遊戲與 3D': 'Games and 3D',
+  開發與部署: 'Development and deployment',
+  'AI 與自動化': 'AI and automation',
+};
+
+export const SKILL_TITLES_EN: Readonly<Record<string, string>> = {
+  'Git / GitHub / 部署 / DevOps': 'Git / GitHub / Deployment / DevOps',
+  'AI Agent / MCP / 本地模型': 'AI agents / MCP / Local models',
+  '知識庫 / AI 輔助開發': 'Knowledge bases / AI-assisted development',
+};

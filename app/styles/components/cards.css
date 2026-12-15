@@ -3,14 +3,6 @@
    Project cards, job cards, and card patterns
    ======================================== */
 
-/* Portrait image */
-@layer components {
-  .portrait {
-    display: inline-block;
-    line-height: 0;
-  }
-}
-
 /* ========================================
    PROJECTS PAGE
    One register in two parts: selected work, then the student-era

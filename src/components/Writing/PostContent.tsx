@@ -21,6 +21,7 @@ import {
 } from 'react';
 import { preload } from 'react-dom';
 
+import { Localized } from '@/components/Template/Language';
 import { planMarkdownHeadingAnchors } from '@/lib/anchors';
 import type { ImageSize } from '@/lib/imageSize';
 import { createElementWithBasePath, smartQuotesRule } from '@/lib/markdown';
@@ -318,7 +319,9 @@ function CodeFence({
           <span className="prose-fence-lang" aria-hidden="true">
             {language}
           </span>
-          <span className="sr-only">{language} code block</span>
+          <span className="sr-only">
+            {language} <Localized en="code block">程式碼區塊</Localized>
+          </span>
         </>
       ) : null}
       <pre ref={preRef} onKeyDown={scrollCodeFence}>
@@ -501,7 +504,9 @@ export default function PostContent({
                         className="prose-figure-full"
                       >
                         {items[0]}
-                        <span className="sr-only"> (full size)</span>
+                        <span className="sr-only">
+                          <Localized en=" (full size)">（原始尺寸）</Localized>
+                        </span>
                       </a>
                     ) : (
                       items[0]

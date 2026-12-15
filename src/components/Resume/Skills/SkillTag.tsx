@@ -1,4 +1,5 @@
-import type { Skill } from '@/data/resume/skills';
+import { Localized } from '@/components/Template/Language';
+import { SKILL_TITLES_EN, type Skill } from '@/data/resume/skills';
 import { MAX_COMPETENCY } from '@/lib/utils';
 
 interface SkillTagProps {
@@ -8,9 +9,15 @@ interface SkillTagProps {
 type SkillTier = 'deep' | 'working' | 'familiar';
 
 const TIER_DESCRIPTION: Record<SkillTier, string> = {
-  deep: 'deep knowledge',
-  working: 'working knowledge',
-  familiar: 'familiarity',
+  deep: '深入掌握',
+  working: '可實際運用',
+  familiar: '持續學習中',
+};
+
+const TIER_DESCRIPTION_EN: Record<SkillTier, string> = {
+  deep: 'Deep knowledge',
+  working: 'Working knowledge',
+  familiar: 'Still learning',
 };
 
 /**
@@ -34,8 +41,12 @@ export default function SkillTag({ data }: SkillTagProps) {
 
   return (
     <li className={`skill-tag skill-tag--${tier}`}>
-      {title}
-      <span className="sr-only">{`, ${TIER_DESCRIPTION[tier]}`}</span>
+      <Localized en={SKILL_TITLES_EN[title] ?? title}>{title}</Localized>
+      <span className="sr-only">
+        <Localized en={`, ${TIER_DESCRIPTION_EN[tier]}`}>
+          {`，${TIER_DESCRIPTION[tier]}`}
+        </Localized>
+      </span>
     </li>
   );
 }

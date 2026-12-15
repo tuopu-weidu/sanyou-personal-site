@@ -16,7 +16,7 @@ interface PageMetadataOptions {
  * the image. Role and employer come from the profile so they change in one
  * place, just as the stats page and OG script read shared profile facts.
  */
-const SHARE_IMAGE_ALT = `${AUTHOR_NAME} — ${profile.role} at ${profile.employer}`;
+const SHARE_IMAGE_ALT = `${AUTHOR_NAME} — ${profile.role}`;
 
 /**
  * The OpenGraph and Twitter blocks every page needs.
@@ -26,7 +26,7 @@ const SHARE_IMAGE_ALT = `${AUTHOR_NAME} — ${profile.role} at ${profile.employe
  * Callers that build their own metadata (blog posts) should spread these.
  */
 export const sharedOpenGraph: Metadata['openGraph'] = {
-  locale: 'en_US',
+  locale: 'zh_TW',
   siteName: AUTHOR_NAME,
   images: [
     {
@@ -40,8 +40,7 @@ export const sharedOpenGraph: Metadata['openGraph'] = {
 
 export const sharedTwitter: Metadata['twitter'] = {
   card: 'summary_large_image',
-  site: TWITTER_HANDLE,
-  creator: TWITTER_HANDLE,
+  ...(TWITTER_HANDLE ? { site: TWITTER_HANDLE, creator: TWITTER_HANDLE } : {}),
   images: [HOME_CARD_PATH],
 };
 

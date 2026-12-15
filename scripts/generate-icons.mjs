@@ -33,7 +33,8 @@ import { join } from 'node:path';
 import { createElement as h } from 'react';
 
 import { readColorToken } from '../src/lib/color-token.mjs';
-import { DISPLAY_FONT, loadFont } from './lib/fonts.mjs';
+import { fontCoverage, uncoveredCharacters } from './lib/font-coverage.mjs';
+import { CHINESE_FONTS, DISPLAY_FONT, loadFont } from './lib/fonts.mjs';
 import { readImageRenderer, requireSharp } from './lib/image-renderer.mjs';
 import { monogramFor } from './lib/monogram.mjs';
 
@@ -77,8 +78,8 @@ function mark(size, ratio, monogram) {
       {
         style: {
           display: 'flex',
-          fontFamily: DISPLAY_FONT.name,
-          fontWeight: DISPLAY_FONT.weight,
+          fontFamily: iconFont.name,
+          fontWeight: iconFont.weight,
           fontSize: Math.round(size * ratio),
           // No optical tracking. The share card tightens the big name to
           // -0.045em, but satori charges that to the layout box without
@@ -143,7 +144,10 @@ const accent = readColorToken('--color-accent', 'light', root);
 const onAccent = readColorToken('--color-on-accent', 'light', root);
 const bgLight = readColorToken('--color-bg-alt', 'light', root);
 
-const MONOGRAM = monogramFor(profile.name);
+const MONOGRAM = profile.monogram || monogramFor(profile.name);
+const iconFont = /\p{Script=Han}/u.test(MONOGRAM)
+  ? CHINESE_FONTS[1]
+  : DISPLAY_FONT;
 
 /**
  * Every raster the set needs, and the type size each one uses.
@@ -152,7 +156,15 @@ const MONOGRAM = monogramFor(profile.name);
  * resolve to a smudge, and one legible letter beats two illegible ones.
  */
 const RASTERS = [
-  { size: 16, ratio: 0.78, text: MONOGRAM[0] },
+  {
+    size: 16,
+    ratio: 0.78,
+    text: [
+      ...new Intl.Segmenter('zh-TW', { granularity: 'grapheme' }).segment(
+        MONOGRAM,
+      ),
+    ][0].segment,
+  },
   { size: 32, ratio: 0.5 },
   { size: 96, ratio: 0.46 },
   { size: 180, ratio: 0.46 },
@@ -165,7 +177,13 @@ const RASTERS = [
 
 // Fetched before anything is rendered, so a changed font fails before any
 // generated file is written.
-const display = await loadFont(DISPLAY_FONT);
+const display = await loadFont(iconFont);
+const missing = uncoveredCharacters(MONOGRAM, [fontCoverage(display.data)]);
+if (missing.length > 0) {
+  throw new Error(
+    `The icon font has no glyph for ${missing.join(', ')}. Choose a covered profile monogram or add a pinned font.`,
+  );
+}
 
 const rendered = new Map();
 for (const { size, ratio, text, key } of RASTERS) {
@@ -176,8 +194,9 @@ for (const { size, ratio, text, key } of RASTERS) {
 }
 
 const manifest = {
-  name: profile.name,
-  short_name: MONOGRAM,
+  name: `${profile.name} / ${profile.brand}`,
+  short_name: profile.brand,
+  lang: 'zh-Hant',
   // Relative to the manifest's own URL, so a fork served under a repository
   // basePath resolves these without the generator knowing the prefix.
   start_url: '.',
@@ -237,6 +256,7 @@ const generatorSources = await Promise.all(
   [
     'scripts/generate-icons.mjs',
     'scripts/lib/fonts.mjs',
+    'scripts/lib/font-coverage.mjs',
     'scripts/lib/monogram.mjs',
     'scripts/lib/image-renderer.mjs',
     'src/lib/color-token.mjs',
@@ -248,7 +268,9 @@ const inputs = {
   backgroundLight: bgLight,
   monogram: MONOGRAM,
   name: profile.name,
-  font: DISPLAY_FONT,
+  brand: profile.brand,
+  monogramOverride: profile.monogram,
+  font: iconFont,
   renderer: await readImageRenderer(root),
 };
 

@@ -2,7 +2,7 @@
  * The exact font files satori renders the icons and share cards with.
  *
  * Satori cannot read the self-hosted WOFF2 files the site uses, so the
- * generators fetch TTFs. Google Fonts' family CSS is mutable: resolving
+ * generators fetch static TTF or OTF files. Google Fonts' family CSS is mutable: resolving
  * "Inter 500" on two different days can return different bytes under the same
  * generator source. Versioned URLs and their digests make a changed response a
  * hard failure instead of silently redrawing every committed image: the network
@@ -19,6 +19,26 @@ export const DISPLAY_FONT = Object.freeze({
   url: 'https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZg.ttf',
   sha256: '8c883f63b2c4157d997319f2c8bc6995ed4357ef371940d31ca159004a4aae63',
 });
+
+/** Full Traditional Chinese faces, pinned to the upstream release commit. */
+export const CHINESE_FONTS = [
+  {
+    name: 'Chinese',
+    family: 'Noto Sans TC',
+    weight: 400,
+    style: 'normal',
+    url: 'https://raw.githubusercontent.com/notofonts/noto-cjk/165c01b46ea533872e002e0785ff17e44f6d97d8/Sans/SubsetOTF/TC/NotoSansTC-Regular.otf',
+    sha256: '5bab0cb3c1cf89dde07c4a95a4054b195afbcfe784d69d75c340780712237537',
+  },
+  {
+    name: 'Chinese',
+    family: 'Noto Sans TC',
+    weight: 500,
+    style: 'normal',
+    url: 'https://raw.githubusercontent.com/notofonts/noto-cjk/165c01b46ea533872e002e0785ff17e44f6d97d8/Sans/SubsetOTF/TC/NotoSansTC-Medium.otf',
+    sha256: 'bf206dca0975779bac71cb49a037a364156ca98a0c431b1b7d6b29fb8952ac7e',
+  },
+];
 
 export function assertFontDigest(font, data) {
   const actual = createHash('sha256').update(data).digest('hex');

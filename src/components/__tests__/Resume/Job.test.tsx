@@ -30,18 +30,18 @@ describe('Job', () => {
     renderJob({ commitment: 'part-time' });
 
     expect(screen.getByRole('heading', { level: 3 }).textContent).toBe(
-      'Acme Corp, Senior Engineer, part-time',
+      'Acme Corp, Senior Engineer，兼職',
     );
   });
 
   it('sets the range in short months and reads it aloud with "to"', () => {
     renderJob();
 
-    expect(screen.getByText('Jan 2020')).toHaveAttribute(
+    expect(screen.getByText('2020年1月')).toHaveAttribute(
       'datetime',
       '2020-01-15',
     );
-    expect(screen.getByText('Jun 2023')).toHaveAttribute(
+    expect(screen.getByText('2023年6月')).toHaveAttribute(
       'datetime',
       '2023-06-30',
     );
@@ -49,26 +49,26 @@ describe('Job', () => {
       'aria-hidden',
       'true',
     );
-    expect(textOf('.daterange-sep + .sr-only')).toBe(' to ');
+    expect(textOf('.daterange-sep + .sr-only')).toBe(' 至 ');
   });
 
   // An ongoing tenure is measured at build time, so it is a floor. "<1 mo" is
   // already an upper bound; hedging it would bracket the value from both sides.
   it.each([
-    ['a closed role', {}, NOW, '3 yr 5 mo', 'Duration: 3 years 5 months'],
+    ['a closed role', {}, NOW, '3 年 5 個月', '任職期間為3 年 5 個月'],
     [
       'an ongoing role, as a floor',
       { endDate: undefined },
       NOW,
-      '6 yr 6 mo+',
-      'Duration: 6 years 6 months or more',
+      '6 年 6 個月+',
+      '任職期間為6 年 6 個月以上',
     ],
     [
       'an ongoing role under a month, unhedged',
       { startDate: '2026-08-01', endDate: undefined },
       new Date('2026-08-11T12:00:00Z').getTime(),
-      '<1 mo',
-      'Duration: less than 1 month',
+      '未滿 1 個月',
+      '任職期間為未滿 1 個月',
     ],
   ])('derives the tenure of %s', (_, overrides, now, short, long) => {
     renderJob(overrides, now);
@@ -84,7 +84,7 @@ describe('Job', () => {
   it('shows Present for a role with no end date', () => {
     renderJob({ endDate: undefined });
 
-    expect(screen.getByText('Present')).toBeInTheDocument();
+    expect(screen.getByText('至今')).toBeInTheDocument();
   });
 
   // Inline-only Markdown parses without a paragraph, which would put the text

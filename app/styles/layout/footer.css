@@ -12,6 +12,7 @@
 
 .footer-content {
   width: 100%;
+  overflow-wrap: anywhere;
   max-width: var(--measure-page);
   padding-inline: 2rem;
   margin: 0 auto;
@@ -35,27 +36,6 @@
 .footer-right {
   min-width: 0;
   max-width: 100%;
-}
-
-/* A quiet square portrait closes the page. */
-.footer-avatar {
-  width: 48px;
-  height: 48px;
-  border: var(--rule) solid var(--color-border);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  flex-shrink: 0;
-  transition: border-color var(--duration-fast) var(--ease-out);
-}
-
-.footer-avatar:hover {
-  border-color: var(--color-fg-bold);
-}
-
-.site-footer-new .footer-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 .footer-info {

@@ -7,11 +7,11 @@
 const localNoon = (date) => new Date(`${date}T12:00:00`);
 
 /**
- * `July 1, 2024`.
+ * `2024年7月1日`.
  * @param {string} date
  */
 export function formatDate(date) {
-  return localNoon(date).toLocaleDateString('en-US', {
+  return localNoon(date).toLocaleDateString('zh-TW', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -19,11 +19,11 @@ export function formatDate(date) {
 }
 
 /**
- * `Jul 2024`.
+ * `2024年7月`.
  * @param {string} date
  */
 export function formatMonthYear(date) {
-  return localNoon(date).toLocaleDateString('en-US', {
+  return localNoon(date).toLocaleDateString('zh-TW', {
     year: 'numeric',
     month: 'short',
   });

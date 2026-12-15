@@ -7,6 +7,7 @@ import {
   useLayoutEffect,
   useRef,
 } from 'react';
+import { useEnglish } from './Language';
 
 interface SlideMenuProps {
   id: string;
@@ -30,6 +31,7 @@ export default function SlideMenu({
   children,
 }: SlideMenuProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const english = useEnglish();
 
   // A layout effect, so a caller that closes the menu and then moves focus
   // (`Hamburger`, when its trigger disappears) can flush the close first:
@@ -59,7 +61,7 @@ export default function SlideMenu({
     <dialog
       ref={dialogRef}
       id={id}
-      aria-label="Navigation menu"
+      aria-label={english ? 'Navigation menu' : '導覽選單'}
       className="slide-menu"
       onClose={onClose}
       onPointerDown={notePress}

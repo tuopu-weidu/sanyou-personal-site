@@ -32,10 +32,9 @@ export default function Job({ data, tier = 'primary', now }: JobProps) {
   } = data;
   const isCurrent = !endDate;
   const months = monthsBetween(startDate, endDate ?? now);
-  // An ongoing tenure is a build-time floor, but "<1 mo" is already an upper bound.
+  // An ongoing tenure is a build-time floor, except for a partial first month.
   const hedged = isCurrent && months >= 1;
-  const duration = `${formatDuration(months)}${hedged ? '+' : ''}`;
-  const durationLong = `${formatDuration(months, true)}${hedged ? ' or more' : ''}`;
+  const duration = formatDuration(months);
 
   return (
     <article
@@ -50,8 +49,14 @@ export default function Job({ data, tier = 'primary', now }: JobProps) {
         <span className="job-marker" aria-hidden="true" />
         <DateSpan date={startDate} endDate={endDate} ongoing />
         <span className="daterange-duration">
-          <span aria-hidden="true">{duration}</span>
-          <span className="sr-only">Duration: {durationLong}</span>
+          <span aria-hidden="true">
+            {duration}
+            {hedged ? '+' : ''}
+          </span>
+          <span className="sr-only">
+            任職期間為{duration}
+            {hedged ? '以上' : ''}
+          </span>
         </span>
       </p>
 
@@ -67,7 +72,7 @@ export default function Job({ data, tier = 'primary', now }: JobProps) {
                 says that it is one. */}
             <span className="job-position">
               {smartQuotes(position)}
-              {commitment === 'part-time' ? ', part-time' : null}
+              {commitment === 'part-time' ? '，兼職' : null}
             </span>
           </h3>
         </header>

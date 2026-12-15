@@ -1,6 +1,7 @@
 {
-  "name": "Michael D'Angelo",
-  "short_name": "MD",
+  "name": "王浩洋 / SanYou",
+  "short_name": "SanYou",
+  "lang": "zh-Hant",
   "start_url": ".",
   "scope": ".",
   "display": "minimal-ui",

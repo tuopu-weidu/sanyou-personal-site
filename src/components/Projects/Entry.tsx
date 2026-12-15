@@ -1,5 +1,8 @@
+'use client';
+
 import Image from 'next/image';
 
+import { useEnglish } from '@/components/Template/Language';
 import type { Project } from '@/data/projects';
 import { smartQuotes } from '@/lib/typography';
 import { withBasePath } from '@/lib/utils';
@@ -41,8 +44,9 @@ function tierFor({ status, ongoing }: Project): 'archive' | 'live' | undefined {
  * missing arrow is the whole statement — it is not also labelled.
  */
 export default function Entry({ data }: EntryProps) {
-  const { title, subtitle, link, image, date, endDate, ongoing, desc, tech } =
-    data;
+  const english = useEnglish();
+  const { title, subtitle, desc } = english && data.en ? data.en : data;
+  const { link, image, date, endDate, ongoing, tech, status } = data;
 
   const tier = tierFor(data);
   const className = tier
@@ -71,7 +75,19 @@ export default function Entry({ data }: EntryProps) {
       )}
 
       <div className="project-entry-meta">
-        <DateRange date={date} endDate={endDate} ongoing={ongoing} />
+        {date ? (
+          <DateRange date={date} endDate={endDate} ongoing={ongoing} />
+        ) : (
+          <span className="project-dates">
+            {status === 'archive'
+              ? english
+                ? 'Past project'
+                : '歷史專案'
+              : english
+                ? 'Exploring'
+                : '探索中'}
+          </span>
+        )}
         {subtitle && (
           <span className="project-entry-role">{smartQuotes(subtitle)}</span>
         )}
@@ -111,7 +127,11 @@ export default function Entry({ data }: EntryProps) {
       href={link}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`${displayTitle} (opens in a new tab)`}
+      aria-label={
+        english
+          ? `${displayTitle} (opens in a new tab)`
+          : `${displayTitle}（在新分頁開啟）`
+      }
     >
       {body}
     </a>

@@ -24,8 +24,8 @@ describe('Experience', () => {
     );
 
     expect(textsOf('.daterange-duration [aria-hidden="true"]')).toEqual([
-      '6 yr 6 mo+',
-      '8 yr 6 mo+',
+      '6 年 6 個月+',
+      '8 年 6 個月+',
     ]);
   });
 });

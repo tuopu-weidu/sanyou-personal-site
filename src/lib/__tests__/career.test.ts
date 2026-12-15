@@ -88,13 +88,12 @@ describe('monthsBetween', () => {
 
 describe('formatDuration', () => {
   it.each([
-    [0, '<1 mo', 'less than 1 month'],
-    [1, '1 mo', '1 month'],
-    [12, '1 yr', '1 year'],
-    [26, '2 yr 2 mo', '2 years 2 months'],
-  ])('renders %i months as "%s" and "%s"', (months, short, long) => {
-    expect(formatDuration(months)).toBe(short);
-    expect(formatDuration(months, true)).toBe(long);
+    [0, '未滿 1 個月'],
+    [1, '1 個月'],
+    [12, '1 年'],
+    [26, '2 年 2 個月'],
+  ])('renders %i months as "%s"', (months, expected) => {
+    expect(formatDuration(months)).toBe(expected);
   });
 });
 

@@ -67,23 +67,13 @@ export function monthsBetween(start: DateInput, end: DateInput): number {
   return Math.max(0, toDay < Math.min(fromDay, lastDay) ? months - 1 : months);
 }
 
-/** `7 yr 11 mo` for the date gutter, or spelled out for a `.sr-only` label. */
-export function formatDuration(months: number, long = false): string {
+export function formatDuration(months: number): string {
   const total = Math.max(0, Math.trunc(months));
-
-  if (total < 1) return long ? 'less than 1 month' : '<1 mo';
-
-  const unit = (value: number, short: string, word: string) =>
-    long ? `${value} ${word}${value === 1 ? '' : 's'}` : `${value} ${short}`;
-
+  if (total < 1) return '未滿 1 個月';
   const years = Math.floor(total / 12);
-  const remainingMonths = total % 12;
-  const parts: string[] = [];
-
-  if (years > 0) parts.push(unit(years, 'yr', 'year'));
-  if (remainingMonths > 0) parts.push(unit(remainingMonths, 'mo', 'month'));
-
-  return parts.join(' ');
+  const remainder = total % 12;
+  if (!years) return `${remainder} 個月`;
+  return remainder ? `${years} 年 ${remainder} 個月` : `${years} 年`;
 }
 
 /** Elapsed span since the earliest role began — not summed active experience. */

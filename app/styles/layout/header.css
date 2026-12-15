@@ -129,11 +129,6 @@
   padding: 1.5rem 1.5rem 0;
 }
 
-/* Half a step between the theme toggle and the menu button. */
-.hamburger-container {
-  padding-left: 0.5em;
-}
-
 /* Hamburger button: an explicit 44x44 target, because its wrappers take
    their height from it rather than from the header. */
 .hamburger-button {

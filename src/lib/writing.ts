@@ -40,7 +40,7 @@ export function getWritingItems(): WritingItem[] {
     date: post.date,
     description: post.description,
     isExternal: false,
-    source: 'On this site',
+    source: '本站日誌',
   }));
   const external: WritingItem[] = externalWriting.map((item) => ({
     ...item,

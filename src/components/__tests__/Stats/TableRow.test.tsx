@@ -36,7 +36,7 @@ describe('TableRow', () => {
     });
 
     expect(
-      screen.getByRole('link', { name: /^979\s*, Forks: on GitHub$/ }),
+      screen.getByRole('link', { name: /^979\s*，Forks，on GitHub$/ }),
     ).toHaveAttribute('href', 'https://example.com');
   });
 

@@ -11,12 +11,12 @@ describe('llms.txt route', () => {
     const text = await GET().text();
 
     expect(text).toContain(
-      `- [About](${SITE_URL}/about/): ${about.description}`,
+      `- [關於](${SITE_URL}/about/): ${about.description}`,
     );
   });
 
   it('fails the build for a route it has no description for', () => {
-    routes.push({ label: 'New page', path: '/new-page' });
+    routes.push({ label: '新頁面', en: 'New page', path: '/new-page' });
     try {
       expect(() => GET()).toThrow('llms.txt has no description for /new-page');
     } finally {

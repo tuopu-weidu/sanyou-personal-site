@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { aboutMarkdown } from '@/data/about';
 import { createHeadingId, createUniqueHeadingIds } from '../anchors';
 
 describe('createHeadingId', () => {
@@ -8,21 +7,11 @@ describe('createHeadingId', () => {
     ['Research & Development', 'research-and-development'],
     ["Michael's Notes", 'michaels-notes'],
     ['Café Crème', 'cafe-creme'],
+    ['專案與構想', '專案與構想'],
+    ['AI 工具：入門', 'ai-工具-入門'],
     ['!!!', 'section'],
   ])('creates a stable id for %s', (title, expected) => {
     expect(createHeadingId(title)).toBe(expected);
-  });
-
-  // Deep links into the about page depend on these staying as they are.
-  it('keeps the real about section ids stable', () => {
-    const titles = Array.from(
-      aboutMarkdown.matchAll(/^# (.+)$/gm),
-      (match) => match[1],
-    ).filter((title) => title !== 'Intro');
-
-    expect(createUniqueHeadingIds(titles).join(' ')).toBe(
-      'some-history i-like travel-geography fun-facts i-dream-of websites-from-people-i-admire',
-    );
   });
 });
 

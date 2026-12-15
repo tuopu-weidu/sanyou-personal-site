@@ -1,4 +1,5 @@
-import type { Skill } from '@/data/resume/skills';
+import { Localized } from '@/components/Template/Language';
+import { SKILL_CATEGORIES_EN, type Skill } from '@/data/resume/skills';
 import { groupSkills } from '@/lib/resumeJson';
 
 import SkillTag, { knowledgeTier } from './Skills/SkillTag';
@@ -25,24 +26,32 @@ export default function Skills({ skills }: SkillsProps) {
   return (
     <div className="skills">
       <div className="section-header">
-        <h2 className="section-heading">Skills</h2>
+        <h2 className="section-heading">
+          <Localized en="Skills">技能</Localized>
+        </h2>
       </div>
       <p className="resume-note skill-tier-legend">
-        Strongest first.
+        <Localized en="Ordered by familiarity.">依熟悉程度排列。</Localized>
         {hasFamiliar ? (
           // Says what a border means, which is no use to anyone who cannot
           // see it; each tag already carries its tier as text for a screen
           // reader.
           <span className="skill-tier-legend-tone" aria-hidden="true">
             {' '}
-            Dashed tags mark familiarity, not working knowledge.
+            <Localized en="Dashed tags indicate topics I have explored and am still learning.">
+              虛線標籤表示接觸過，仍在持續學習。
+            </Localized>
           </span>
         ) : null}
       </p>
       <div className="skill-groups">
         {groups.map((group) => (
           <div key={group.name} className="skill-group">
-            <h3 className="skill-group-title">{group.name}</h3>
+            <h3 className="skill-group-title">
+              <Localized en={SKILL_CATEGORIES_EN[group.name] ?? group.name}>
+                {group.name}
+              </Localized>
+            </h3>
             <ul className="skill-tags">
               {group.skills.map((skill) => (
                 <SkillTag key={skill.title} data={skill} />

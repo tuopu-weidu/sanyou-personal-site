@@ -9,7 +9,8 @@ function compareActivity(a: Project, b: Project): number {
   if (liveOrder !== 0) return liveOrder;
 
   const dateOrder =
-    Date.parse(b.endDate ?? b.date) - Date.parse(a.endDate ?? a.date);
+    Date.parse(b.endDate ?? b.date ?? '0001-01-01') -
+    Date.parse(a.endDate ?? a.date ?? '0001-01-01');
   return dateOrder || a.title.localeCompare(b.title);
 }
 
@@ -31,6 +32,10 @@ describe('projects data', () => {
 
   it('uses valid dates, with an end after the start', () => {
     for (const { title, date, endDate } of projects) {
+      if (!date) {
+        expect(endDate, title).toBeUndefined();
+        continue;
+      }
       expect(normalized(date), title).toBe(date);
 
       if (endDate) {
@@ -129,15 +134,6 @@ describe('projects data', () => {
       const record = new Set(numericClaims('2026 1M+ 30+ 25% 1-N'));
 
       expect(record).toEqual(new Set(['2026', '1M', '30', '25%', '1-N']));
-    });
-
-    it('makes a historical role explicit on a project that outlived it', () => {
-      const promptfoo = projects.find((p) => p.title === 'Promptfoo');
-
-      expect(promptfoo?.ongoing).toBe(true);
-      expect(promptfoo?.subtitle).toMatch(/through acquisition/i);
-      expect(promptfoo?.subtitle).toMatch(/continued at OpenAI/i);
-      expect(byName.get('Promptfoo')?.endDate).toBe('2026-03-09');
     });
   });
 });

@@ -14,7 +14,13 @@ export const inter = localFont({
   weight: '100 900',
   style: 'normal',
   display: 'swap',
-  fallback: ['Helvetica Neue', 'Arial'],
+  fallback: [
+    'PingFang TC',
+    'Microsoft JhengHei',
+    'Noto Sans TC',
+    'Helvetica Neue',
+    'Arial',
+  ],
   adjustFontFallback: 'Arial',
 });
 
@@ -24,7 +30,13 @@ export const newsreader = localFont({
   weight: '200 800',
   style: 'normal',
   display: 'swap',
-  fallback: ['Georgia', 'Times New Roman'],
+  fallback: [
+    'Songti TC',
+    'Noto Serif TC',
+    'PMingLiU',
+    'Georgia',
+    'Times New Roman',
+  ],
   adjustFontFallback: 'Times New Roman',
 });
 
@@ -34,7 +46,7 @@ export const jetbrainsMono = localFont({
   weight: '100 800',
   style: 'normal',
   display: 'swap',
-  fallback: ['SFMono-Regular', 'Consolas'],
+  fallback: ['SFMono-Regular', 'Consolas', 'PingFang TC', 'Microsoft JhengHei'],
   adjustFontFallback: 'Arial',
 });
 
@@ -50,6 +62,12 @@ export const newsreaderItalic = localFont({
   style: 'italic',
   display: 'swap',
   preload: false,
-  fallback: ['Georgia', 'Times New Roman'],
+  fallback: [
+    'Songti TC',
+    'Noto Serif TC',
+    'PMingLiU',
+    'Georgia',
+    'Times New Roman',
+  ],
   adjustFontFallback: 'Times New Roman',
 });

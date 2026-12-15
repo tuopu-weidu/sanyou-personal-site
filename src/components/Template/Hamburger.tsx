@@ -8,10 +8,14 @@ import { MENU_ID } from '@/lib/page-ids';
 import routes from '../../data/routes';
 import { isActiveRoute } from '../../lib/routes';
 import { smartQuotes } from '../../lib/typography';
+import { useEnglish } from './Language';
 import SlideMenu from './SlideMenu';
 
 export default function Hamburger() {
   const pathname = usePathname();
+  const english = useEnglish();
+  const closeLabel = english ? 'Close navigation menu' : '關閉導覽選單';
+  const openLabel = english ? 'Open navigation menu' : '開啟導覽選單';
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -65,7 +69,7 @@ export default function Hamburger() {
         type="button"
         className="slide-menu-close"
         onClick={closeMenu}
-        aria-label="Close navigation menu"
+        aria-label={closeLabel}
       >
         <span aria-hidden="true">×</span>
       </button>
@@ -76,7 +80,7 @@ export default function Hamburger() {
             const active = isActiveRoute(pathname, l.path);
 
             return (
-              <li key={l.label}>
+              <li key={l.path}>
                 {/* Navigation labels, not document sections, so not headings. */}
                 <Link
                   href={l.path}
@@ -85,7 +89,7 @@ export default function Hamburger() {
                   aria-current={active ? 'page' : undefined}
                 >
                   <span className={l.index ? 'index-li' : undefined}>
-                    {smartQuotes(l.label)}
+                    {smartQuotes(english ? l.en : l.label)}
                   </span>
                 </Link>
               </li>
@@ -103,7 +107,7 @@ export default function Hamburger() {
           type="button"
           onClick={toggleMenu}
           className="hamburger-button"
-          aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-label={open ? closeLabel : openLabel}
           aria-expanded={open}
           aria-controls={MENU_ID}
         >

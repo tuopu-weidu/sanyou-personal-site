@@ -1,20 +1,26 @@
 'use client';
 
+import { useEnglish } from '@/components/Template/Language';
 import SectionNav from '@/components/Template/SectionNav';
 
 const sections = [
-  { title: 'Experience', id: 'experience' },
-  { title: 'Education', id: 'education' },
+  { title: '學習方向', id: 'learning' },
+  { title: '技能', id: 'skills' },
+] as const;
+
+const englishSections = [
+  { title: 'Learning interests', id: 'learning' },
   { title: 'Skills', id: 'skills' },
-  { title: 'Courses', id: 'courses' },
 ] as const;
 
 export default function ResumeNav() {
+  const english = useEnglish();
+
   return (
     <SectionNav
-      label="Resume sections"
+      label={english ? 'Resume sections' : '履歷章節'}
       className="resume-nav"
-      sections={sections}
+      sections={english ? englishSections : sections}
     />
   );
 }

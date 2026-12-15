@@ -14,7 +14,7 @@ export function createHeadingId(title: string): string {
     .toLowerCase()
     .replace(/&/g, ' and ')
     .replace(/['’]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/[^a-z0-9\p{Script=Han}]+/gu, '-')
     .replace(/^-+|-+$/g, '');
 
   return slug || 'section';

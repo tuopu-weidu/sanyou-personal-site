@@ -100,52 +100,10 @@
   transform: translateY(-50%);
 }
 
-/* The age starts as a dated server snapshot and upgrades in place. Reserve the
-   eleven-decimal width so that precision change cannot resize its table cell. */
-.stat-readout-value {
-  display: inline-block;
-  min-width: var(--readout-width, auto);
-}
-
-/* Amber means the value is actively ticking. Static and reduced-motion
-   snapshots remain ordinary ink. */
-.stat-readout-value[data-live='true'] {
-  color: var(--color-signal);
-}
-
-/* The note always occupies one line: a snapshot date or an explicit Live
-   status. Keeping it mounted avoids a vertical shift during hydration. */
-.stat-readout-note {
-  display: block;
-  margin-top: 0.35rem;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  font-weight: var(--font-weight-normal);
-  white-space: nowrap;
-  color: var(--color-fg-light);
-}
-
-/* Shown only on paper, in place of the value and note above it. */
-.stat-readout-print {
-  display: none;
-}
-
 @media print {
   /* A printed table stays whole rather than leaving rows overleaf. */
   .stat-table {
     break-inside: avoid;
-  }
-
-  /* A page printed while the age ticks would freeze an eleven-decimal value
-     over the word "Live". Paper gets the dated snapshot. */
-  .stat-readout-value,
-  .stat-readout-note {
-    display: none;
-  }
-
-  .stat-readout-print,
-  .stat-readout-print .stat-readout-note {
-    display: block;
   }
 }
 
@@ -211,14 +169,6 @@
 
   .stat-table-value {
     text-align: left;
-    white-space: normal;
-  }
-
-  .stat-readout-value {
-    min-width: min(var(--readout-width), 100%);
-  }
-
-  .stat-readout-note {
     white-space: normal;
   }
 }

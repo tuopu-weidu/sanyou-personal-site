@@ -1,6 +1,3 @@
-import { join } from 'node:path';
-
-import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 
 import type { Post } from '@/lib/posts';
@@ -17,7 +14,7 @@ import {
   WEBSITE_ID,
   webPageNode,
 } from '@/lib/schema';
-import { SITE_IMAGE_DIMENSIONS, SITE_IMAGE_PATH, SITE_URL } from '@/lib/utils';
+import { SITE_URL } from '@/lib/utils';
 
 const mockPost: Post = {
   slug: 'test-article',
@@ -69,14 +66,6 @@ describe('schema nodes', () => {
     expect(
       profilePageNode({ url: HOME_URL, name: 'Home' }).breadcrumb,
     ).toBeUndefined();
-  });
-
-  it('declares the portrait at its real size', async () => {
-    const { width, height } = await sharp(
-      join(process.cwd(), 'public', SITE_IMAGE_PATH),
-    ).metadata();
-
-    expect(SITE_IMAGE_DIMENSIONS).toEqual({ width, height });
   });
 
   it('captions an article image with its alt text', () => {

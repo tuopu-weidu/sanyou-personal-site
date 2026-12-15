@@ -9,20 +9,9 @@ interface ExperienceProps {
   now: DateInput;
 }
 
-/**
- * A role that ended before this is student-era. Compared as a string, like
- * every ISO date here, so the boundary cannot move with the reader's timezone.
- */
-const STUDENT_ERA_BEFORE = '2013';
-
 function isEarlyCareer(job: Position): boolean {
-  // A whole word: "International Director" and "Internal Systems" are not
-  // internships.
-  if (/\bintern(?:ship)?\b/i.test(job.position)) {
-    return true;
-  }
-
-  return Boolean(job.endDate && job.endDate < STUDENT_ERA_BEFORE);
+  // Role labels identify internships without assuming the owner's school years.
+  return /\bintern(?:ship)?\b|實習/i.test(job.position);
 }
 
 /**
@@ -50,7 +39,7 @@ export default function Experience({ data, now }: ExperienceProps) {
   return (
     <div className="experience">
       <div className="section-header">
-        <h2 className="section-heading">Experience</h2>
+        <h2 className="section-heading">經歷</h2>
       </div>
       <div className="experience-spine">
         {positions.map((job) => (

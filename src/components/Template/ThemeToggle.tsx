@@ -18,6 +18,7 @@ import {
   THEME_STORAGE_KEY,
   type ThemeChoice,
 } from '@/lib/theme';
+import { useEnglish } from './Language';
 
 /**
  * A monitor icon for the state that follows the device's color-scheme
@@ -50,8 +51,16 @@ const ICONS: Record<ThemeChoice, ReactNode> = {
  * cannot know, so a promise baked in here would be wrong on one kind of device
  * or the other. A name that says less is still true.
  */
-function stateLabel(choice: ThemeChoice): string {
-  return `Theme preference: ${choice}.`;
+const THEME_LABELS: Record<ThemeChoice, string> = {
+  system: '跟隨系統',
+  light: '淺色',
+  dark: '深色',
+};
+
+function stateLabel(choice: ThemeChoice, english: boolean): string {
+  return english
+    ? `Theme preference: ${choice}.`
+    : `佈景偏好為${THEME_LABELS[choice]}。`;
 }
 
 /**
@@ -62,8 +71,15 @@ function stateLabel(choice: ThemeChoice): string {
  * the three is active. `next` is the value the press itself acts on, so the
  * label cannot disagree with the cycle it describes.
  */
-function labelFor(choice: ThemeChoice, next: ThemeChoice): string {
-  return `${stateLabel(choice)} Switch to ${next}.`;
+function labelFor(
+  choice: ThemeChoice,
+  next: ThemeChoice,
+  english: boolean,
+): string {
+  return (
+    stateLabel(choice, english) +
+    (english ? ` Switch to ${next}.` : `切換至${THEME_LABELS[next]}。`)
+  );
 }
 
 /**
@@ -77,6 +93,7 @@ function labelFor(choice: ThemeChoice, next: ThemeChoice): string {
  * swapped for one on hydration.
  */
 export default function ThemeToggle() {
+  const english = useEnglish();
   const systemScheme = usePrefersColorScheme();
   // `null` until mounted, which keeps the hydration render byte-identical to
   // the server render. It is not used to decide what to draw.
@@ -167,7 +184,9 @@ export default function ThemeToggle() {
   // visible, which says only what the preference is. After mount this adds
   // what a press does, for both the name and the pointer tooltip.
   const label =
-    choice === null || next === null ? undefined : labelFor(choice, next);
+    choice === null || next === null
+      ? undefined
+      : labelFor(choice, next, english);
 
   return (
     <button
@@ -184,7 +203,7 @@ export default function ThemeToggle() {
           data-theme-state={state}
         >
           {ICONS[state]}
-          <span className="sr-only">{stateLabel(state)}</span>
+          <span className="sr-only">{stateLabel(state, english)}</span>
         </span>
       ))}
     </button>

@@ -2,16 +2,12 @@ import { render } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import Experience from '@/components/Resume/Experience';
-import Footer from '@/components/Template/Footer';
 import type { Position } from '@/data/resume/work';
 import { buildJsonResume } from '@/lib/resumeJson';
 import { personNode } from '@/lib/schema';
 
 /**
- * Three places name the job held now: the experience spine on the resume, the
- * footer on every page, and the JSON-LD `Person` node crawlers read. They must
- * agree, and the only way to keep them agreeing is for all three to derive the
- * role rather than read `work[0]`.
+ * Career-derived data must select the role held now rather than read `work[0]`.
  *
  * The fixture is adversarial on purpose. Its source order is what a real job
  * change produces — close the old role in place, append the new one — so the
@@ -69,15 +65,6 @@ describe('the role the site says its author holds now', () => {
 
   it('leads the resume spine even when appended last in source data', () => {
     expect(leadOfSpine().company).toBe('Current Co');
-  });
-
-  it('is what the footer prints on every page', () => {
-    const { company, title } = leadOfSpine();
-    const { container } = render(<Footer />);
-
-    expect(container.querySelector('.footer-role')?.textContent).toBe(
-      `${title} at ${company}`,
-    );
   });
 
   it('is the employer the JSON-LD Person node claims', () => {

@@ -80,7 +80,7 @@ describe('Hamburger', () => {
     render(<Hamburger />);
 
     const button = screen.getByRole('button', {
-      name: 'Open navigation menu',
+      name: '開啟導覽選單',
     });
     const menu = document.getElementById(
       button.getAttribute('aria-controls') ?? '',
@@ -89,12 +89,12 @@ describe('Hamburger', () => {
 
     fireEvent.click(button);
     expect(button).toHaveAttribute('aria-expanded', 'true');
-    expect(button).toHaveAttribute('aria-label', 'Close navigation menu');
+    expect(button).toHaveAttribute('aria-label', '關閉導覽選單');
     expect(menu).toHaveAttribute('open');
 
     fireEvent.click(button);
     expect(button).toHaveAttribute('aria-expanded', 'false');
-    expect(button).toHaveAttribute('aria-label', 'Open navigation menu');
+    expect(button).toHaveAttribute('aria-label', '開啟導覽選單');
   });
 
   it('closes when CSS hides the trigger', () => {
@@ -112,7 +112,7 @@ describe('Hamburger', () => {
       },
     );
     render(<Hamburger />);
-    const button = screen.getByRole('button', { name: 'Open navigation menu' });
+    const button = screen.getByRole('button', { name: '開啟導覽選單' });
     // jsdom has no layout. A rendered button has a box; display:none has none.
     const boxes = vi
       .spyOn(button, 'getClientRects')
@@ -133,7 +133,7 @@ describe('Hamburger', () => {
   it('lists every primary route and closes when one is followed', () => {
     render(<Hamburger />);
     const button = screen.getByRole('button', {
-      name: 'Open navigation menu',
+      name: '開啟導覽選單',
     });
     fireEvent.click(button);
 
@@ -154,7 +154,7 @@ describe('Hamburger', () => {
   it('closes when Back or Forward changes the page under it', () => {
     render(<Hamburger />);
     const button = screen.getByRole('button', {
-      name: 'Open navigation menu',
+      name: '開啟導覽選單',
     });
     fireEvent.click(button);
     expect(button).toHaveAttribute('aria-expanded', 'true');

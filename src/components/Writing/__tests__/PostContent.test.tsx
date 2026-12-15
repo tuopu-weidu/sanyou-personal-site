@@ -132,9 +132,9 @@ describe('PostContent figures', () => {
         imageSizes={OG_SIZE}
       />,
     );
-    // Chrome names it "Alt (full size)"; jsdom's name computation drops the space.
+    // The original-size action stays part of the accessible link name.
     expect(
-      figure.getByRole('link', { name: /^Alt\s*\(full size\)$/ }),
+      figure.getByRole('link', { name: /^Alt\s*（原始尺寸）$/ }),
     ).toHaveAttribute('href', withBasePath('/og.png'));
     figure.unmount();
 
@@ -174,7 +174,7 @@ describe('PostContent raw HTML', () => {
     expect(html).toContain(
       '<code class="language-js lang-js">const a = &quot;b&quot; &lt; c;</code>',
     );
-    expect(html).toContain('js code block');
+    expect(html).toContain('js 程式碼區塊');
     expect(html).not.toMatch(/style=|<img|<b>/);
   });
 
@@ -230,8 +230,8 @@ describe('PostContent code fences', () => {
   }
 
   it('names a declared language and invents none for an unlabelled fence', () => {
-    expect(markup('```bash\nnpm run dev\n```\n')).toContain('bash code block');
-    expect(markup('```\nultrathink\n```\n')).not.toContain('code block');
+    expect(markup('```bash\nnpm run dev\n```\n')).toContain('bash 程式碼區塊');
+    expect(markup('```\nultrathink\n```\n')).not.toContain('程式碼區塊');
   });
 
   it('adds a tab stop only while the fence overflows', () => {

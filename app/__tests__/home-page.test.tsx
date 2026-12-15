@@ -1,17 +1,18 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
+import { getWritingItems } from '@/lib/writing';
 import HomePage from '../page';
 
 vi.mock('@/lib/writing', () => ({
-  getWritingItems: () => [
+  getWritingItems: vi.fn(() => [
     {
       title: 'Local essay',
       url: '/writing/local/',
       date: '2026-07-30',
       description: '',
       isExternal: false,
-      source: 'On this site',
+      source: '本站日誌',
     },
     {
       title: 'Remote article',
@@ -21,7 +22,7 @@ vi.mock('@/lib/writing', () => ({
       isExternal: true,
       source: 'Elsewhere',
     },
-  ],
+  ]),
 }));
 
 // ↗ means a link leaves the site in a new tab; on-site links carry → or nothing.
@@ -32,6 +33,15 @@ describe('homepage arrows', () => {
       screen.getByRole('link', { name }).textContent;
 
     expect(text(/Local essay/)).toMatch(/→$/);
-    expect(text(/Remote article/)).toMatch(/↗ \(opens in a new tab\)$/);
+    expect(text(/Remote article/)).toMatch(/↗（於新分頁開啟）$/);
+  });
+
+  it('shows an honest empty state before any writing is published', () => {
+    vi.mocked(getWritingItems).mockReturnValueOnce([]);
+    render(<HomePage />);
+
+    expect(screen.getByText(/目前尚無日誌/)).toBeVisible();
+    const link = screen.getByRole('link', { name: /所有日誌/ });
+    expect(link.getAttribute('href')?.replace(/\/$/, '')).toBe('/writing');
   });
 });

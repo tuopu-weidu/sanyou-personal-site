@@ -4,6 +4,7 @@ import { join, posix } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import profile from '@/data/profile.json';
 import { readColorToken } from '@/lib/tokens';
+import { CHINESE_FONTS, DISPLAY_FONT } from '../lib/fonts.mjs';
 import { readImageRenderer } from '../lib/image-renderer.mjs';
 import { monogramFor } from '../lib/monogram.mjs';
 
@@ -48,14 +49,20 @@ describe('generated icon set', () => {
     expect(meta.inputs[input]).toBe(readColorToken(token, theme));
   });
 
-  it('records the current profile name', () => {
+  it('records the current profile identity and explicit icon mark', () => {
     expect(meta.inputs.name).toBe(profile.name);
+    expect(meta.inputs.brand).toBe(profile.brand);
+    expect(meta.inputs.monogramOverride).toBe(profile.monogram);
+    expect(meta.inputs.monogram).toBe(
+      profile.monogram || monogramFor(profile.name),
+    );
   });
 
-  it('fetches a versioned font file, never a mutable Google Fonts endpoint', () => {
-    expect(meta.inputs.font.url).toMatch(
-      /^https:\/\/fonts\.gstatic\.com\/s\/inter\/v\d+\/[^/]+\.ttf$/,
-    );
+  it('records the pinned font that covers the icon mark', () => {
+    const expected = /\p{Script=Han}/u.test(meta.inputs.monogram)
+      ? CHINESE_FONTS[1]
+      : DISPLAY_FONT;
+    expect(meta.inputs.font).toEqual(expected);
   });
 
   it('pins every locked package that produces the pixels', async () => {
@@ -66,6 +73,7 @@ describe('generated icon set', () => {
     const digest = [
       'scripts/generate-icons.mjs',
       'scripts/lib/fonts.mjs',
+      'scripts/lib/font-coverage.mjs',
       'scripts/lib/monogram.mjs',
       'scripts/lib/image-renderer.mjs',
       'src/lib/color-token.mjs',
@@ -148,6 +156,12 @@ describe('generated web app manifest', () => {
   const manifest = JSON.parse(
     readFileSync(join(root, 'app', 'manifest.json'), 'utf8'),
   );
+
+  it('identifies the owner and Traditional Chinese language', () => {
+    expect(manifest.name).toBe(`${profile.name} / ${profile.brand}`);
+    expect(manifest.short_name).toBe(profile.brand);
+    expect(manifest.lang).toBe('zh-Hant');
+  });
 
   it('carries the current light page background as its theme colour', () => {
     expect(manifest.theme_color).toBe(

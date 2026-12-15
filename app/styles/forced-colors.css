@@ -67,15 +67,6 @@
     background-color: CanvasText;
   }
 
-  /* ===================
-     COMPOSITING
-     Images keep their colours, but the filter on them was tuned for paper or
-     ink, not for Canvas.
-     =================== */
-  .portrait img {
-    filter: none;
-  }
-
   /* The header is fixed over whatever scrolls, so it has to stay opaque. A
      forced palette swaps a background's colour for Canvas but keeps its alpha,
      so the system colour is named here rather than left to the base rule. */

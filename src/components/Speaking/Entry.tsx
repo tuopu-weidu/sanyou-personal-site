@@ -1,4 +1,5 @@
 import DateRange from '@/components/Projects/DateRange';
+import { Localized } from '@/components/Template/Language';
 import type { Appearance } from '@/data/speaking';
 import { smartQuotes } from '@/lib/typography';
 
@@ -41,7 +42,9 @@ export default function Entry({ data }: EntryProps) {
           </span>
         </h3>
         <p className="project-entry-desc">{smartQuotes(desc)}</p>
-        <span className="sr-only"> (opens in a new tab)</span>
+        <span className="sr-only">
+          <Localized en=" (opens in a new tab)">（在新分頁開啟）</Localized>
+        </span>
       </div>
     </a>
   );

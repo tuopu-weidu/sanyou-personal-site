@@ -1,26 +1,93 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import { aboutMarkdown } from '@/data/about';
+import {
+  LanguageProvider,
+  LanguageToggle,
+} from '@/components/Template/Language';
+import { aboutEnglishMarkdown, aboutMarkdown } from '@/data/about';
+import { withBasePath } from '@/lib/utils';
 import AboutContent from '../Sections';
 
 const titles = Array.from(
   aboutMarkdown.matchAll(/^# (.+)$/gm),
   (match) => match[1],
-).filter((title) => title !== 'Intro');
+).filter((title) => title !== '簡介');
 
-const MARKDOWN = `# Some history
+const MARKDOWN = `# 歷程
 
 - We subscribed to AOL in 1995.
 - At 7, I discovered the mini-games.
 - I have a list of ideas.`;
 
 function sectionNav() {
-  return screen.getByRole('navigation', { name: 'About sections' });
+  return screen.getByRole('navigation', { name: '關於我的章節' });
 }
 
 describe('AboutContent', () => {
+  it('translates the page while preserving every section destination', () => {
+    const previousLanguage = window.localStorage.getItem('language');
+    window.localStorage.removeItem('language');
+    try {
+      render(
+        <LanguageProvider>
+          <LanguageToggle />
+          <AboutContent
+            markdown={aboutMarkdown}
+            englishMarkdown={aboutEnglishMarkdown}
+          />
+        </LanguageProvider>,
+      );
+      const destinations = within(sectionNav())
+        .getAllByRole('link')
+        .map((link) => link.getAttribute('href'));
+
+      fireEvent.click(
+        screen.getByRole('button', { name: 'Switch to English' }),
+      );
+
+      expect(
+        screen.getByText(/I’m Haoyang Wang, also known as SanYou/),
+      ).toBeInTheDocument();
+      expect(screen.getByText(/I took a year off from school/)).toBeVisible();
+      const nav = screen.getByRole('navigation', { name: 'About me sections' });
+      const links = within(nav).getAllByRole('link');
+      expect(links.map((link) => link.getAttribute('href'))).toEqual(
+        destinations,
+      );
+      for (const link of links) {
+        const id = link.getAttribute('href')?.slice(1) ?? '';
+        expect(document.getElementById(id)).toHaveTextContent(
+          link.textContent ?? '',
+        );
+      }
+      expect(
+        screen.getByRole('link', { name: 'projects page' }),
+      ).toHaveAttribute('href', withBasePath('/projects/'));
+      expect(
+        screen.getByRole('heading', { name: 'How I work' }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByText(/I value specific, actionable technical explanations/),
+      ).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole('button', { name: '切換至繁體中文' }));
+      expect(
+        within(sectionNav())
+          .getAllByRole('link')
+          .map((link) => link.getAttribute('href')),
+      ).toEqual(destinations);
+      expect(screen.getByText(/我是王浩洋/)).toBeInTheDocument();
+      expect(
+        screen.getByText(/我目前就讀高中。因為曾經休學一年/),
+      ).toBeVisible();
+    } finally {
+      if (previousLanguage === null) window.localStorage.removeItem('language');
+      else window.localStorage.setItem('language', previousLanguage);
+    }
+  });
+
   // Each of these split the source text at a "# " line the parser would not
   // call a heading, or rendered a section without the rest of the document.
   it('divides the page where the parsed document has its headings', () => {
@@ -70,7 +137,7 @@ describe('AboutContent', () => {
     const { container } = render(
       <AboutContent
         markdown={[
-          '# Intro',
+          '# 簡介',
           '',
           'A claim.[^source]',
           '',
@@ -93,7 +160,7 @@ describe('AboutContent', () => {
 
   it('leaves the page its own ids', () => {
     render(
-      <AboutContent markdown={'# Intro\n\nHi.\n\n# Main Content\n\n- One'} />,
+      <AboutContent markdown={'# 簡介\n\nHi.\n\n# Main Content\n\n- One'} />,
     );
 
     expect(
@@ -166,7 +233,7 @@ describe('AboutContent', () => {
     const { container } = render(
       <AboutContent
         markdown={[
-          '# Intro',
+          '# 簡介',
           '',
           "It's `don't` here.",
           '',
@@ -186,26 +253,26 @@ describe('AboutContent', () => {
   it('prints a title the same way in the nav and above its section', () => {
     render(
       <AboutContent
-        markdown={`# Intro
+        markdown={`# 簡介
 
 Lead paragraph.
 
-# Michael's notes
+# Ada's notes
 
 - A note.`}
       />,
     );
 
-    const name = 'Michael’s notes';
+    const name = 'Ada’s notes';
 
     // Typeset once for both, while the id is read from the title as typed.
     expect(screen.getByRole('heading', { name })).toHaveAttribute(
       'id',
-      'michaels-notes',
+      'adas-notes',
     );
     expect(within(sectionNav()).getByRole('link', { name })).toHaveAttribute(
       'href',
-      '#michaels-notes',
+      '#adas-notes',
     );
   });
 

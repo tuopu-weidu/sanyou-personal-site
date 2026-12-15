@@ -13,16 +13,15 @@ export default function Courses({ data }: { data: Course[] }) {
   return (
     <div className="courses">
       <div className="section-header">
-        <h2 className="section-heading">Selected courses</h2>
+        <h2 className="section-heading">修習課程</h2>
       </div>
       <ul className="course-list">
         {rows.map((course) => (
           <li className="course-container" key={course.title}>
             <a href={course.link}>
               <span className="course-number">{course.number}</span>
-              {/* The columns separate code from title for the eye. Read aloud,
-                  the link is one string, so a screen reader gets a colon. */}
-              <span className="sr-only">: </span>
+              {/* Keep the course code and title distinct when read aloud. */}
+              <span className="sr-only">，</span>
               <span className="course-name">{smartQuotes(course.title)}</span>
             </a>
           </li>

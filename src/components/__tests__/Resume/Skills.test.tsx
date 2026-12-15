@@ -1,10 +1,22 @@
-import { render } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import type { ReactNode } from 'react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { skills } from '@/data/resume/skills';
 import { buildJsonResume } from '@/lib/resumeJson';
 
 import Skills from '../../Resume/Skills';
+
+const language = vi.hoisted(() => ({ english: false }));
+
+vi.mock('@/components/Template/Language', () => ({
+  Localized: ({ en, children }: { en: ReactNode; children: ReactNode }) =>
+    language.english ? en : children,
+}));
+
+beforeEach(() => {
+  language.english = false;
+});
 
 // Out of order, so a list that merely echoed its input could not pass for one
 // that sorts.
@@ -27,6 +39,62 @@ function groupsIn(container: HTMLElement) {
 }
 
 describe('Skills', () => {
+  it('translates every learning category, tag, and tier without changing the Chinese JSON export', () => {
+    const chineseJson = buildJsonResume();
+    language.english = true;
+    const { container } = render(<Skills skills={skills} />);
+
+    expect(
+      screen.getByRole('heading', { name: 'Skills', level: 2 }),
+    ).toBeVisible();
+    expect(
+      screen
+        .getAllByRole('heading', { level: 3 })
+        .map((heading) => heading.textContent),
+    ).toEqual([
+      'AI and automation',
+      'Web development',
+      'Backend development',
+      'Games and 3D',
+      'Development and deployment',
+    ]);
+    expect(
+      screen.getAllByRole('listitem').map((tag) => tag.textContent),
+    ).toEqual([
+      'AI agents / MCP / Local models, Still learning',
+      'Knowledge bases / AI-assisted development, Still learning',
+      'HTML / CSS / JavaScript, Still learning',
+      'Next.js / Vue / Vite, Still learning',
+      'Node.js / Python / FastAPI, Still learning',
+      'Godot / Unreal Engine / Blender, Still learning',
+      'Git / GitHub / Deployment / DevOps, Still learning',
+    ]);
+    expect(container.textContent).not.toMatch(/[\u3400-\u9fff]/);
+    expect(buildJsonResume()).toEqual(chineseJson);
+  });
+
+  it('states the deeper tiers in English for assistive technology', () => {
+    language.english = true;
+    render(
+      <Skills
+        skills={mockSkills
+          .filter(
+            (skill) =>
+              skill.category.length === 1 || skill.title === 'TypeScript',
+          )
+          .map((skill) => ({ ...skill, category: ['Web'] }))}
+      />,
+    );
+
+    expect(
+      screen.getAllByRole('listitem').map((tag) => tag.textContent),
+    ).toEqual([
+      'TypeScript, Deep knowledge',
+      'PyTorch, Working knowledge',
+      'React, Still learning',
+    ]);
+  });
+
   it('lists each skill under each of its categories, deepest first', () => {
     const { container } = render(<Skills skills={mockSkills} />);
 
@@ -48,9 +116,9 @@ describe('Skills', () => {
         (tag) => tag.textContent,
       ),
     ).toEqual([
-      'TypeScript, deep knowledge',
-      'JavaScript, working knowledge',
-      'React, familiarity',
+      'TypeScript，深入掌握',
+      'JavaScript，可實際運用',
+      'React，持續學習中',
     ]);
   });
 
