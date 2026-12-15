@@ -13,6 +13,7 @@ import {
 } from '@/lib/imageSize';
 import { sharedOpenGraph, sharedTwitter } from '@/lib/metadata';
 import { getPostBySlug, getPostSlugs, type Post } from '@/lib/posts';
+import { writingFromR2 } from '@/lib/writing-storage.mjs';
 import {
   blogPostingNode,
   breadcrumbNode,
@@ -33,15 +34,20 @@ interface PageProps {
   params: Promise<{ slug?: string[] }>;
 }
 
-// The index is a real static route even when no article has been published.
-export function generateStaticParams() {
-  return [{ slug: [] }, ...getPostSlugs().map((slug) => ({ slug: [slug] }))];
+export const dynamic = writingFromR2() ? 'force-dynamic' : 'force-static';
+
+export async function generateStaticParams() {
+  if (writingFromR2()) {
+    return [{ slug: [] }];
+  }
+  const slugs = await getPostSlugs();
+  return [{ slug: [] }, ...slugs.map((slug) => ({ slug: [slug] }))];
 }
 
-function resolvePost(slug?: string[]) {
+async function resolvePost(slug?: string[]) {
   if (!slug?.length) return null;
   if (slug.length !== 1) notFound();
-  return getPostBySlug(slug[0]) ?? notFound();
+  return (await getPostBySlug(slug[0])) ?? notFound();
 }
 
 function measureImage(path: string, alt: string) {
@@ -58,7 +64,7 @@ function shareImage(post: Post) {
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
-  const post = resolvePost((await params).slug);
+  const post = await resolvePost((await params).slug);
   if (!post) return indexMetadata;
 
   const url = canonicalPostUrl(post.slug);
@@ -91,8 +97,8 @@ export async function generateMetadata({
 }
 
 export default async function WritingPage({ params }: PageProps) {
-  const post = resolvePost((await params).slug);
-  if (!post) return <WritingIndex />;
+  const post = await resolvePost((await params).slug);
+  if (!post) return await WritingIndex();
 
   const url = canonicalPostUrl(post.slug);
   const allowMissingLocalImages = post.draft === true;
@@ -139,7 +145,7 @@ export default async function WritingPage({ params }: PageProps) {
           />
         </div>
       </article>
-      <PostPager {...getAdjacentPosts(post.slug)} />
+      <PostPager {...(await getAdjacentPosts(post.slug))} />
     </PageWrapper>
   );
 }

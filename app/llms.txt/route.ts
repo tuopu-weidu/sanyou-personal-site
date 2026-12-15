@@ -4,6 +4,7 @@ import routes from '@/data/routes';
 import { RESUME_JSON_URL } from '@/lib/resumeJson';
 import { AUTHOR_NAME, SITE_DESCRIPTION, SITE_URL } from '@/lib/utils';
 import { getWritingItems } from '@/lib/writing';
+import { writingFromR2 } from '@/lib/writing-storage.mjs';
 import { metadata as about } from '../about/page';
 import { metadata as contact } from '../contact/page';
 import { metadata as projects } from '../projects/page';
@@ -12,7 +13,7 @@ import { metadata as speaking } from '../speaking/page';
 import { metadata as stats } from '../stats/page';
 import { metadata as writing } from '../writing/WritingIndex';
 
-export const dynamic = 'force-static';
+export const dynamic = writingFromR2() ? 'force-dynamic' : 'force-static';
 
 /** Each page's own description, so this file says what the page says. */
 const PAGES: Record<string, Metadata> = {
@@ -40,7 +41,7 @@ function entry(title: string, url: string, description?: string | null) {
  * (https://llmstxt.org): a title, a summary, then sections of links. Built
  * from the routes, the pages' metadata, and the writing list, like the feed.
  */
-export function GET() {
+export async function GET() {
   const pages = routes
     .filter((route) => !route.index)
     .map((route) => {
@@ -52,7 +53,7 @@ export function GET() {
       return entry(route.label, `${SITE_URL}${route.path}/`, description);
     });
 
-  const items = getWritingItems();
+  const items = await getWritingItems();
   const posts = items
     .filter((item) => !item.isExternal)
     .map((item) =>

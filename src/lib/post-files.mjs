@@ -54,7 +54,16 @@ export function listPostFiles(directory) {
  */
 export function readPostFile({ slug, path }) {
   const source = relative(process.cwd(), path).split(sep).join('/');
-  const { data, content } = parseFrontmatter(fs.readFileSync(path, 'utf8'));
+  return readPostFromString(
+    slug,
+    source,
+    fs.readFileSync(path, 'utf8'),
+  );
+}
+
+/** Parse and validate a post that is already loaded as text. */
+export function readPostFromString(slug, source, raw) {
+  const { data, content } = parseFrontmatter(raw);
   const frontmatter = validatePostFrontmatterData(data, source);
   return { slug, source, frontmatter, content };
 }

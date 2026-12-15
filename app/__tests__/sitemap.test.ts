@@ -4,8 +4,8 @@ import { SITE_URL } from '@/lib/utils';
 import sitemap from '../sitemap';
 
 describe('sitemap', () => {
-  it('does not invent modification dates for static pages', () => {
-    const staticEntries = sitemap().filter(
+  it('does not invent modification dates for static pages', async () => {
+    const staticEntries = (await sitemap()).filter(
       (entry) => !entry.url.startsWith(`${SITE_URL}/writing/`),
     );
 

@@ -1,24 +1,18 @@
 import path from 'node:path';
+import { cache } from 'react';
 
 import { listPostFiles, readPostFile } from './post-files.mjs';
+import { loadPostFromR2, loadPostsFromR2 } from './r2-posts.mjs';
 import { publishedMarkdown } from './published-markdown.mjs';
+import { writingFromR2 } from './writing-storage.mjs';
 
 interface PostFrontmatter {
   title: string;
   date: string;
-  /** The last revision a reader would notice, when there was one. */
   updated?: string;
   description: string;
   draft?: boolean;
-  /**
-   * Optional representative image in public/ — a screenshot or diagram.
-   *
-   * This is the article image for structured data, not the share card: every
-   * published post has a 1200x630 card generated for it by `npm run og`, and
-   * that is what `og:image` points at.
-   */
   image?: string;
-  /** Required whenever `image` is set. */
   imageAlt?: string;
 }
 
@@ -29,22 +23,11 @@ export interface Post extends PostFrontmatter {
 
 const postsDirectory = path.join(process.cwd(), 'content/writing');
 
-/**
- * Drafts are visible while running `next dev` and never anywhere else.
- *
- * Every reader of a post — static params, lookup, metadata, RSS, sitemap, and
- * the index — must go through this. Filtering in the list helpers alone would
- * still export a draft through `generateStaticParams`.
- */
 function isPublished(post: Post): boolean {
   return !post.draft || process.env.NODE_ENV === 'development';
 }
 
-/** Reads a post off disk without considering draft status. */
 function readPost(file: { slug: string; path: string }): Post {
-  // A TypeScript assertion on parsed YAML does not protect a static build:
-  // malformed YAML would become `undefined` metadata, an invalid sort key, or
-  // a truthy string masquerading as `draft`. The error names the file.
   const { slug, frontmatter, content } = readPostFile(file);
   return {
     ...(frontmatter as PostFrontmatter),
@@ -53,54 +36,44 @@ function readPost(file: { slug: string; path: string }): Post {
   };
 }
 
-/**
- * Slugs that may be built and linked to.
- *
- * Use this for `generateStaticParams` — never the raw filenames.
- */
-export function getPostSlugs(): string[] {
-  return getAllPosts().map((post) => post.slug);
-}
-
-/**
- * A post, or null when it does not exist or is not publishable.
- *
- * Returning null for a draft is what makes the route `notFound()` rather than
- * render it, so a direct URL cannot reach unpublished writing in production.
- * Resolving against `getAllPosts` rather than re-reading the file keeps this on
- * the same `isPublished` path as every other reader, and means a slug never
- * reaches the filesystem.
- */
-export function getPostBySlug(slug: string): Post | null {
-  return getAllPosts().find((post) => post.slug === slug) ?? null;
-}
-
-function readPublishedPosts(): Post[] {
+function readPublishedPostsFromDisk(): Post[] {
   return listPostFiles(postsDirectory)
     .map(readPost)
     .filter(isPublished)
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
 
-/**
- * Parsed posts, held for the life of the process.
- *
- * A static export reads it from many routes, and twice more per post, once in
- * `generateMetadata` and once in the page. Uncached, each read would re-walk
- * the directory and re-parse every file.
- *
- * Skipped under `next dev` so edits to a post appear without a restart, which
- * is also the mode where drafts are visible.
- */
-let cachedPosts: Post[] | undefined;
+const loadPublishedFromR2 = cache(async (): Promise<Post[]> =>
+  (await loadPostsFromR2()).filter(
+    (post): post is Post => post !== null && isPublished(post),
+  ),
+);
 
-export function getAllPosts(): Post[] {
-  if (process.env.NODE_ENV === 'development') {
-    return readPublishedPosts();
+let cachedDiskPosts: Post[] | undefined;
+
+async function readPublishedPosts(): Promise<Post[]> {
+  if (writingFromR2()) {
+    return loadPublishedFromR2();
   }
+  if (process.env.NODE_ENV === 'development') {
+    return readPublishedPostsFromDisk();
+  }
+  cachedDiskPosts ??= readPublishedPostsFromDisk();
+  return cachedDiskPosts;
+}
 
-  cachedPosts ??= readPublishedPosts();
+export async function getAllPosts(): Promise<Post[]> {
+  return [...(await readPublishedPosts())];
+}
 
-  // Copy: a caller sorting a shared reference would reorder everyone's view.
-  return [...cachedPosts];
+export async function getPostSlugs(): Promise<string[]> {
+  return (await getAllPosts()).map((post) => post.slug);
+}
+
+export async function getPostBySlug(slug: string): Promise<Post | null> {
+  if (writingFromR2()) {
+    const post = await loadPostFromR2(slug);
+    return post && isPublished(post) ? post : null;
+  }
+  return (await getAllPosts()).find((post) => post.slug === slug) ?? null;
 }

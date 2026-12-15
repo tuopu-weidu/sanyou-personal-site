@@ -50,8 +50,8 @@ it.each([
     /lists https:\/\/a\.example\/ twice/,
   ],
   ["a post's own address", () => [entry(`${SITE_URL}/writing/note/`)], /twice/],
-])('stops the build on %s', (_, entries, message) => {
+])('stops the build on %s', async (_, entries, message) => {
   data.entries = entries();
 
-  expect(() => getWritingItems()).toThrow(message);
+  await expect(getWritingItems()).rejects.toThrow(message);
 });

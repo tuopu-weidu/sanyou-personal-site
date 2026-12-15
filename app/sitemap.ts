@@ -3,8 +3,9 @@ import type { MetadataRoute } from 'next';
 import routes from '@/data/routes';
 import { getAllPosts } from '@/lib/posts';
 import { canonicalPostUrl, SITE_URL } from '@/lib/utils';
+import { writingFromR2 } from '@/lib/writing-storage.mjs';
 
-export const dynamic = 'force-static';
+export const dynamic = writingFromR2() ? 'force-dynamic' : 'force-static';
 
 type CrawlHints = Pick<
   MetadataRoute.Sitemap[number],
@@ -20,7 +21,7 @@ const CRAWL_HINTS: Record<string, CrawlHints> = {
   '/contact': { changeFrequency: 'yearly', priority: 0.5 },
 };
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: MetadataRoute.Sitemap = routes.map(({ path }) => ({
     // `trailingSlash: true` exports every page as a directory.
     url: `${SITE_URL}${path.endsWith('/') ? path : `${path}/`}`,
@@ -28,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
     ...CRAWL_HINTS[path],
   }));
-  const posts: MetadataRoute.Sitemap = getAllPosts().map((post) => ({
+  const posts: MetadataRoute.Sitemap = (await getAllPosts()).map((post) => ({
     url: canonicalPostUrl(post.slug),
     lastModified: new Date(post.updated ?? post.date),
     changeFrequency: 'monthly',

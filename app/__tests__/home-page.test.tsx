@@ -5,7 +5,7 @@ import { getWritingItems } from '@/lib/writing';
 import HomePage from '../page';
 
 vi.mock('@/lib/writing', () => ({
-  getWritingItems: vi.fn(() => [
+  getWritingItems: vi.fn(async () => [
     {
       title: 'Local essay',
       url: '/writing/local/',
@@ -27,8 +27,8 @@ vi.mock('@/lib/writing', () => ({
 
 // ↗ means a link leaves the site in a new tab; on-site links carry → or nothing.
 describe('homepage arrows', () => {
-  it('follow the destination', () => {
-    render(<HomePage />);
+  it('follow the destination', async () => {
+    render(await HomePage());
     const text = (name: RegExp) =>
       screen.getByRole('link', { name }).textContent;
 
@@ -36,9 +36,9 @@ describe('homepage arrows', () => {
     expect(text(/Remote article/)).toMatch(/↗（於新分頁開啟）$/);
   });
 
-  it('shows an honest empty state before any writing is published', () => {
-    vi.mocked(getWritingItems).mockReturnValueOnce([]);
-    render(<HomePage />);
+  it('shows an honest empty state before any writing is published', async () => {
+    vi.mocked(getWritingItems).mockResolvedValueOnce([]);
+    render(await HomePage());
 
     expect(screen.getByText(/目前尚無日誌/)).toBeVisible();
     const link = screen.getByRole('link', { name: /所有日誌/ });

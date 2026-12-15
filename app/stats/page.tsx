@@ -15,11 +15,12 @@ export const metadata: Metadata = createPageMetadata({
   path: '/stats/',
 });
 
-export default function StatsPage() {
+export default async function StatsPage() {
+  const writingCount = (await getWritingItems()).length;
   const counts = [
     { label: '專案與構想', en: 'Projects and ideas', count: projects.length },
     { label: '技能標籤', en: 'Skill tags', count: skills.length },
-    { label: '日誌', en: 'Log entries', count: getWritingItems().length },
+    { label: '日誌', en: 'Log entries', count: writingCount },
   ];
 
   return (

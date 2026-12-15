@@ -12,9 +12,9 @@ const note = vi.hoisted(() => ({
   content: '正文',
 }));
 vi.mock('@/lib/posts', () => ({
-  getPostSlugs: vi.fn(() => []),
-  getAllPosts: () => [],
-  getPostBySlug: (slug: string) => (slug === note.slug ? note : null),
+  getPostSlugs: vi.fn(async () => []),
+  getAllPosts: async () => [],
+  getPostBySlug: async (slug: string) => (slug === note.slug ? note : null),
 }));
 vi.mock('next/navigation', () => ({
   notFound: () => {
@@ -30,7 +30,7 @@ const request = (slug?: string[]) => ({ params: Promise.resolve({ slug }) });
 
 describe('writing export', () => {
   it('keeps an index and feed with no posts', async () => {
-    expect(generateStaticParams()).toEqual([{ slug: [] }]);
+    await expect(generateStaticParams()).resolves.toEqual([{ slug: [] }]);
     const metadata = await generateMetadata(request());
     expect(metadata.alternates?.canonical).toBe(`${SITE_URL}/writing/`);
     expect(metadata.alternates?.types).toEqual({
@@ -42,8 +42,10 @@ describe('writing export', () => {
   });
 
   it('renders an article at its own address, not the index', async () => {
-    vi.mocked(getPostSlugs).mockReturnValueOnce([note.slug]);
-    expect(generateStaticParams()).toContainEqual({ slug: [note.slug] });
+    vi.mocked(getPostSlugs).mockResolvedValueOnce([note.slug]);
+    await expect(generateStaticParams()).resolves.toContainEqual({
+      slug: [note.slug],
+    });
     const props = request([note.slug]);
     const metadata = await generateMetadata(props);
     expect(metadata.alternates?.canonical).toBe(`${SITE_URL}/writing/note/`);

@@ -24,9 +24,12 @@ function codespaceOrigin() {
     : [];
 }
 
+const writingFromR2 = process.env.WRITING_STORAGE === 'r2';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'export',
+  // Daily logs from R2 need a Vercel server runtime; static export reads disk only.
+  ...(writingFromR2 ? {} : { output: 'export' }),
 
   // `/repo` when `homepage` is a project site such as
   // `https://user.github.io/repo/`, and empty at a root URL.

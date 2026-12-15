@@ -18,8 +18,8 @@ export const metadata: Metadata = {
   alternates: { canonical: `${SITE_URL}/` },
 };
 
-export default function HomePage() {
-  const recentWriting = getWritingItems()
+export default async function HomePage() {
+  const recentWriting = (await getWritingItems())
     .filter((item) => item.date)
     .slice(0, 3);
 

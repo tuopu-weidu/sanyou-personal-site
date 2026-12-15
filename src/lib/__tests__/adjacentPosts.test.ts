@@ -30,22 +30,31 @@ vi.mock('@/data/writing', () => ({
   ],
 }));
 
-const neighbours = (slug: string) => {
-  const { newer, older } = getAdjacentPosts(slug);
+const neighbours = async (slug: string) => {
+  const { newer, older } = await getAdjacentPosts(slug);
   return [newer?.url, older?.url];
 };
 
 describe('getAdjacentPosts', () => {
-  it('pairs the next newer post with the next older, skipping writing elsewhere', () => {
-    expect(neighbours('middle')).toEqual([
+  it('pairs the next newer post with the next older, skipping writing elsewhere', async () => {
+    await expect(neighbours('middle')).resolves.toEqual([
       '/writing/newest/',
       '/writing/oldest/',
     ]);
   });
 
-  it('leaves a side empty at either end, and both for an unknown post', () => {
-    expect(neighbours('newest')).toEqual([undefined, '/writing/middle/']);
-    expect(neighbours('oldest')).toEqual(['/writing/middle/', undefined]);
-    expect(neighbours('missing')).toEqual([undefined, undefined]);
+  it('leaves a side empty at either end, and both for an unknown post', async () => {
+    await expect(neighbours('newest')).resolves.toEqual([
+      undefined,
+      '/writing/middle/',
+    ]);
+    await expect(neighbours('oldest')).resolves.toEqual([
+      '/writing/middle/',
+      undefined,
+    ]);
+    await expect(neighbours('missing')).resolves.toEqual([
+      undefined,
+      undefined,
+    ]);
   });
 });

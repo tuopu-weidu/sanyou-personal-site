@@ -17,8 +17,12 @@ import { withBasePath } from '@/lib/utils';
 import routes from '@/data/routes';
 import { getWritingItems, type WritingItem as Item } from '@/lib/writing';
 
-const writingRoute = routes.find((route) => route.path === '/writing');
-if (!writingRoute) throw new Error('Missing /writing route');
+function routeForWriting() {
+  const route = routes.find((entry) => entry.path === '/writing');
+  if (!route) throw new Error('Missing /writing route');
+  return route;
+}
+const writingRoute = routeForWriting();
 
 const writingMetadata = createPageMetadata({
   title: writingRoute.label,
@@ -93,8 +97,8 @@ function WritingItem({ item }: { item: Item }) {
   );
 }
 
-export default function WritingIndex() {
-  const allItems = getWritingItems();
+export default async function WritingIndex() {
+  const allItems = await getWritingItems();
   const latestDatedItem = allItems.find((item) => item.date);
   const [page, breadcrumb] = sectionPageNodes(
     collectionPageNode,

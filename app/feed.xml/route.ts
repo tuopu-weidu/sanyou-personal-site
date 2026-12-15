@@ -1,8 +1,9 @@
 import { WRITING_DESCRIPTION } from '@/lib/schema';
 import { AUTHOR_NAME, SITE_URL } from '@/lib/utils';
 import { getWritingItems } from '@/lib/writing';
+import { writingFromR2 } from '@/lib/writing-storage.mjs';
 
-export const dynamic = 'force-static';
+export const dynamic = writingFromR2() ? 'force-dynamic' : 'force-static';
 
 /**
  * Text as XML 1.0 can carry it. A control character such as a vertical tab
@@ -29,7 +30,7 @@ function formatRssDate(dateStr: string): string {
 export async function GET() {
   // The newest-first list `/writing` shows, less the undated guides: an RSS
   // item is dated, and its link is absolute.
-  const items = getWritingItems()
+  const items = (await getWritingItems())
     .filter((item) => item.date)
     .map((item) => ({
       ...item,
