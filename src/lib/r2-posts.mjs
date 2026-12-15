@@ -1,32 +1,22 @@
-import {
-  GetObjectCommand,
-  ListObjectsV2Command,
-  S3Client,
-} from '@aws-sdk/client-s3';
+import { GetObjectCommand, ListObjectsV2Command } from '@aws-sdk/client-s3';
 
 import { parseFrontmatter } from './frontmatter.mjs';
 import { validatePostFrontmatterData } from './post-frontmatter.mjs';
 import { publishedMarkdown } from './published-markdown.mjs';
 import {
+  createR2S3Client,
   objectKeyForSlug,
   postFilenameForObjectKey,
-  r2Endpoint,
   slugForObjectKey,
 } from './r2-writing.mjs';
 
 function prefix() {
-  return process.env.R2_PREFIX ?? 'posts/';
+  const raw = process.env.R2_PREFIX ?? 'Writing/';
+  return raw.endsWith('/') ? raw : `${raw}/`;
 }
 
 function client() {
-  return new S3Client({
-    region: 'auto',
-    endpoint: process.env.R2_ENDPOINT ?? r2Endpoint(process.env.R2_ACCOUNT_ID),
-    credentials: {
-      accessKeyId: process.env.R2_ACCESS_KEY_ID,
-      secretAccessKey: process.env.R2_SECRET_ACCESS_KEY,
-    },
-  });
+  return createR2S3Client();
 }
 
 async function bodyToString(body) {

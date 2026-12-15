@@ -14,6 +14,7 @@
     "dev": "next dev --turbopack",
     "build": "node scripts/configure-writing-dynamic.mjs && next build --webpack",
     "writing:pull": "node scripts/pull-writing-from-r2.mjs",
+    "writing:push": "node scripts/upload-writing-to-r2.mjs",
     "lint": "biome check .",
     "type-check": "tsc --noEmit",
     "format": "biome format --write . && prettier --write \"**/*.{md,css}\"",

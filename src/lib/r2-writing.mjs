@@ -1,6 +1,7 @@
 /**
  * Cloudflare R2 helpers shared by the app (runtime) and optional pull scripts.
  */
+import { S3Client } from '@aws-sdk/client-s3';
 
 export function postFilenameForObjectKey(key, prefix) {
   if (!key.startsWith(prefix) || !key.endsWith('.md')) {
@@ -36,4 +37,17 @@ export function r2Configured(env = process.env) {
       env.R2_SECRET_ACCESS_KEY &&
       env.R2_BUCKET_NAME,
   );
+}
+
+/** R2 needs path-style URLs; virtual-hosted `{bucket}.endpoint` does not resolve. */
+export function createR2S3Client(env = process.env) {
+  return new S3Client({
+    region: 'auto',
+    endpoint: env.R2_ENDPOINT ?? r2Endpoint(env.R2_ACCOUNT_ID),
+    forcePathStyle: true,
+    credentials: {
+      accessKeyId: env.R2_ACCESS_KEY_ID,
+      secretAccessKey: env.R2_SECRET_ACCESS_KEY,
+    },
+  });
 }

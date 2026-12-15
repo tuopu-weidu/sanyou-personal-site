@@ -7,9 +7,9 @@ import {
 
 describe('R2 writing keys', () => {
   it('maps dated markdown under the prefix', () => {
-    expect(postFilenameForObjectKey('posts/2026-12-16.md', 'posts/')).toBe(
-      '2026-12-16.md',
-    );
+    expect(
+      postFilenameForObjectKey('Writing/2026-12-16.md', 'Writing/'),
+    ).toBe('2026-12-16.md');
     expect(postFilenameForObjectKey('posts/README.md', 'posts/')).toBeNull();
     expect(postFilenameForObjectKey('posts/nested/2026-12-16.md', 'posts/')).toBeNull();
   });

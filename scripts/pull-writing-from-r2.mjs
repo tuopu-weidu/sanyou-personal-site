@@ -2,7 +2,7 @@
  * Before `next build`, download dated posts from Cloudflare R2 into
  * `content/writing/`. Skips when R2 env vars are unset (local/git CI).
  *
- * Objects: `{R2_PREFIX}{YYYY-MM-DD}.md` (default prefix `posts/`).
+ * Objects: `{R2_PREFIX}{YYYY-MM-DD}.md` (default prefix `Writing/`).
  *
  * Vercel env: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY,
  * R2_BUCKET_NAME, optional R2_PREFIX.
@@ -14,18 +14,18 @@ import { fileURLToPath } from 'node:url';
 import {
   ListObjectsV2Command,
   GetObjectCommand,
-  S3Client,
 } from '@aws-sdk/client-s3';
 
 import {
+  createR2S3Client,
   postFilenameForObjectKey,
   r2Configured,
-  r2Endpoint,
 } from './lib/r2-writing.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const targetDir = path.join(root, 'content/writing');
-const prefix = process.env.R2_PREFIX ?? 'posts/';
+const rawPrefix = process.env.R2_PREFIX ?? 'Writing/';
+const prefix = rawPrefix.endsWith('/') ? rawPrefix : `${rawPrefix}/`;
 
 async function bodyToString(body) {
   if (typeof body === 'string') return body;
@@ -45,14 +45,7 @@ async function main() {
     return;
   }
 
-  const client = new S3Client({
-    region: 'auto',
-    endpoint: process.env.R2_ENDPOINT ?? r2Endpoint(process.env.R2_ACCOUNT_ID),
-    credentials: {
-      accessKeyId: process.env.R2_ACCESS_KEY_ID,
-      secretAccessKey: process.env.R2_SECRET_ACCESS_KEY,
-    },
-  });
+  const client = createR2S3Client();
 
   fs.mkdirSync(targetDir, { recursive: true });
 

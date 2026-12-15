@@ -3,7 +3,7 @@ import type { MetadataRoute } from 'next';
 import routes from '@/data/routes';
 import { getAllPosts } from '@/lib/posts';
 import { canonicalPostUrl, SITE_URL } from '@/lib/utils';
-export const dynamic = 'force-static';
+export const dynamic = 'force-dynamic';
 
 type CrawlHints = Pick<
   MetadataRoute.Sitemap[number],
