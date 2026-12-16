@@ -1,7 +1,6 @@
 export type ContactId =
   | 'linkedin'
-  | 'github-top-dimension'
-  | 'github-corenym'
+  | 'github'
   | 'bilibili'
   | 'x'
   | 'netease-cloud-music'
@@ -35,16 +34,10 @@ const data: ContactItem[] = [
     },
   },
   {
-    id: 'github-top-dimension',
-    link: 'https://github.com/Top-Dimension',
-    label: 'Top-Dimension',
+    id: 'github',
+    link: 'https://github.com/tuopu-weidu',
+    label: 'GitHub',
     // GitHub mark from Octicons (MIT).
-    icon: githubIcon,
-  },
-  {
-    id: 'github-corenym',
-    link: 'https://github.com/CoreNym',
-    label: 'CoreNym',
     icon: githubIcon,
   },
   {

@@ -41,14 +41,9 @@ describe('json resume document', () => {
         url: 'https://space.bilibili.com/1768993108',
       },
       {
-        network: 'Top-Dimension',
-        username: 'Top-Dimension',
-        url: 'https://github.com/Top-Dimension',
-      },
-      {
-        network: 'CoreNym',
-        username: 'CoreNym',
-        url: 'https://github.com/CoreNym',
+        network: 'GitHub',
+        username: 'tuopu-weidu',
+        url: 'https://github.com/tuopu-weidu',
       },
       {
         network: 'X',
