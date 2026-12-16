@@ -12,14 +12,16 @@ import { AUTHOR_NAME } from '@/lib/utils';
 const PAGE_TITLE = '分享與活動';
 const SPEAKING_DESCRIPTION = `${AUTHOR_NAME}的公開分享與活動紀錄，目前尚無已確認的公開場次。`;
 
+export const dynamic = 'force-static';
+
 export const metadata: Metadata = createPageMetadata({
   title: PAGE_TITLE,
   description: SPEAKING_DESCRIPTION,
   path: '/speaking/',
 });
 
-export default function SpeakingPage() {
-  const appearances = getAppearances();
+export default async function SpeakingPage() {
+  const appearances = await getAppearances();
 
   return (
     <PageWrapper>

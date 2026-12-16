@@ -47,9 +47,7 @@ describe('AboutContent', () => {
         screen.getByRole('button', { name: 'Switch to English' }),
       );
 
-      expect(
-        screen.getByText(/Wang is my family name/),
-      ).toBeInTheDocument();
+      expect(screen.getByText(/Wang is my family name/)).toBeInTheDocument();
       expect(screen.getByText(/I took a year off from school/)).toBeVisible();
       const nav = screen.getByRole('navigation', { name: 'About me sections' });
       const links = within(nav).getAllByRole('link');

@@ -35,6 +35,26 @@ export function postFilenameForObjectKey(key, prefix) {
   return `${dateMatch[1]}.md`;
 }
 
+/**
+ * Any `.md` object under `prefix` (nested paths allowed). Returns the basename.
+ */
+export function markdownBasenameForObjectKey(key, prefix) {
+  const normalized = normalizePrefix(prefix);
+  if (!/\.md$/i.test(key)) {
+    return null;
+  }
+  if (normalized) {
+    const underPrefix = new RegExp(`^${escapeRegex(normalized)}`, 'i');
+    if (!underPrefix.test(key)) {
+      return null;
+    }
+  } else if (key.includes('/')) {
+    return null;
+  }
+  const basename = key.split('/').pop();
+  return basename && /\.md$/i.test(basename) ? basename : null;
+}
+
 /** Prefix strings to try when listing; R2 object prefixes are case-sensitive. */
 export function writingPrefixVariants(prefix) {
   const normalized = normalizePrefix(prefix);

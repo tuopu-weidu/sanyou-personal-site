@@ -15,6 +15,7 @@ const targets = [
   'app/page.tsx',
   'app/stats/page.tsx',
   'app/writing/[[...slug]]/page.tsx',
+  'app/speaking/page.tsx',
   'app/feed.xml/route.ts',
   'app/llms.txt/route.ts',
   'app/sitemap.ts',

@@ -8,9 +8,11 @@ const unique = (values: readonly unknown[]) =>
   new Set(values).size === values.length;
 
 describe('data the site publishes', () => {
-  it('has no duplicate entries', () => {
+  it('has no duplicate entries', async () => {
     expect(unique(courses.map((course) => course.number))).toBe(true);
-    expect(unique(getAppearances().map((entry) => entry.link))).toBe(true);
+    expect(unique((await getAppearances()).map((entry) => entry.link))).toBe(
+      true,
+    );
   });
 
   // A skill with no category belongs to no group, so the résumé would drop it.
@@ -20,8 +22,8 @@ describe('data the site publishes', () => {
     }
   });
 
-  it('dates every appearance with a real calendar day', () => {
-    for (const { date } of getAppearances()) {
+  it('dates every appearance with a real calendar day', async () => {
+    for (const { date } of await getAppearances()) {
       expect(new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10)).toBe(
         date,
       );
