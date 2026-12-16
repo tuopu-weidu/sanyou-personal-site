@@ -9,9 +9,9 @@ import profile from '@/data/profile.json';
 import { createPageMetadata } from '@/lib/metadata';
 import { publishedMarkdown } from '@/lib/published-markdown.mjs';
 import { profilePageNode, sectionPageNodes } from '@/lib/schema';
-import { AUTHOR_NAME } from '@/lib/utils';
+import { DISPLAY_NAME_ZH } from '@/lib/utils';
 
-const ABOUT_DESCRIPTION = `關於${AUTHOR_NAME}，${profile.role}，探索 Web 開發、AI 工具與互動創作。`;
+const ABOUT_DESCRIPTION = `關於${DISPLAY_NAME_ZH}，${profile.role}，探索 Web 開發、AI 工具與互動創作。`;
 
 const pageMetadata = createPageMetadata({
   title: '關於我',

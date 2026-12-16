@@ -2,7 +2,7 @@ import profile from './profile.json';
 
 export const aboutEnglishMarkdown = `# Introduction
 
-I'm Haoyang Wang, also known as ${profile.brand}. I'm a high school student and software developer.
+I'm ${profile.displayName.en}. ${profile.displayName.en} is my family name. You can also call me SANYOU (${profile.brand}). I'm a high school student and software developer.
 
 ${profile.heroTagline.en}
 
@@ -32,7 +32,7 @@ During development, I want to retain final approval over requirements, data, and
 `;
 export const aboutMarkdown = `# 簡介
 
-我是王浩洋，也叫 ${profile.brand}。我是一名${profile.role}。
+我叫${profile.displayName.zh}，${profile.displayName.zh}是我的姓。你也可以叫我 SANYOU（${profile.brand}）。我是一名${profile.role}。
 
 ${profile.heroTagline.zh}
 

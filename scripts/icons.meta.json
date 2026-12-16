@@ -4,7 +4,7 @@
     "onAccent": "#ffffff",
     "backgroundLight": "#f6f3ed",
     "monogram": "SY",
-    "name": "王浩洋",
+    "name": "王",
     "brand": "SanYou",
     "monogramOverride": "SY",
     "font": {
@@ -33,7 +33,7 @@
       }
     ]
   },
-  "generatorDigest": "8935ccfa560aaa015623b2f76db0bc701dc6649e3fc166aaa0a41b9f0bfa8553",
+  "generatorDigest": "608837425f165303e003e54ef99becd7c1e401988704faa926a8c98b52ca5cbb",
   "files": {
     "app/favicon.ico": "d0b9ca4b41e8d7973142b865a7d83b9305d522712e401ff6cecea44580d02edb",
     "app/icon.png": "01d520045c9660c2c1a8ece3f700e4d5087a83034680123253b15b610c3c2b5f",
@@ -41,6 +41,6 @@
     "public/images/icons/icon-192.png": "cf6436b68660458f347911a25fc65844943ca47cbe0586262bc8c328c89f1fed",
     "public/images/icons/icon-512.png": "9c26dc1cac34bd6bd23133ae2e5d28f2e9c0076fd0f403d249a337c92c7a9d0c",
     "public/images/icons/icon-maskable-512.png": "e3fe28e588b5e8bae60edb1a0a2a0df80e3ccb641451952edba35a78a656b4e4",
-    "app/manifest.json": "5cfe0f76e9d597acd188478bd5327d146651e1ac1897780578f31ef07b2b2a31"
+    "app/manifest.json": "bf8bf8d440a138b32bf11e760303f5c7ffd351b3f6cdae15d8edbea0cfd4e2bb"
   }
 }

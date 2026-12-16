@@ -1,6 +1,7 @@
-import { AUTHOR_NAME } from '@/lib/utils';
+import profile from '@/data/profile.json';
+import { DISPLAY_NAME_ZH } from '@/lib/utils';
 
-export const ENGLISH_NAME = 'Haoyang Wang';
+export const ENGLISH_DISPLAY_NAME = profile.displayName.en;
 export const ENGLISH_ROLE = 'High school student and software developer';
 
 export interface Route {
@@ -14,8 +15,8 @@ export interface Route {
 const routes: Route[] = [
   {
     index: true,
-    label: AUTHOR_NAME,
-    en: ENGLISH_NAME,
+    label: DISPLAY_NAME_ZH,
+    en: ENGLISH_DISPLAY_NAME,
     path: '/',
   },
   {

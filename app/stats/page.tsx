@@ -9,7 +9,7 @@ import { createPageMetadata } from '@/lib/metadata';
 import { AUTHOR_NAME } from '@/lib/utils';
 import { getWritingItems } from '@/lib/writing';
 
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-static';
 
 export const metadata: Metadata = createPageMetadata({
   title: '網站統計',

@@ -9,7 +9,7 @@ import {
   useState,
 } from 'react';
 
-import routes, { ENGLISH_NAME } from '@/data/routes';
+import routes, { ENGLISH_DISPLAY_NAME } from '@/data/routes';
 
 const English = createContext(false);
 const SetEnglish = createContext<((english: boolean) => void) | null>(null);
@@ -58,7 +58,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       (path.startsWith('/writing/')
         ? original.split(' | ')[0]
         : 'Page not found');
-    const title = route?.index ? ENGLISH_NAME : `${page} | ${ENGLISH_NAME}`;
+    const title = route?.index
+      ? ENGLISH_DISPLAY_NAME
+      : `${page} | ${ENGLISH_DISPLAY_NAME}`;
     document.title = title;
     return () => {
       if (document.title === title) document.title = original;

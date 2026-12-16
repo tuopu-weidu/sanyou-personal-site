@@ -16,7 +16,12 @@ import {
   themeInitScript,
 } from '@/lib/theme';
 import { readColorToken } from '@/lib/tokens';
-import { AUTHOR_NAME, SITE_DESCRIPTION, SITE_URL } from '@/lib/utils';
+import {
+  AUTHOR_NAME,
+  DISPLAY_NAME_ZH,
+  SITE_DESCRIPTION,
+  SITE_URL,
+} from '@/lib/utils';
 import { inter, jetbrainsMono, newsreader } from './fonts';
 import './tailwind.css';
 
@@ -71,8 +76,8 @@ const NO_SCRIPT_THEME_COLOR = (['light', 'dark'] as const)
  */
 export const metadata: Metadata = {
   title: {
-    default: AUTHOR_NAME,
-    template: `%s | ${AUTHOR_NAME}`,
+    default: DISPLAY_NAME_ZH,
+    template: `%s | ${DISPLAY_NAME_ZH}`,
   },
   description: SITE_DESCRIPTION,
   keywords: [
@@ -92,12 +97,12 @@ export const metadata: Metadata = {
     ...sharedOpenGraph,
     type: 'website',
     url: `${SITE_URL}/`,
-    title: AUTHOR_NAME,
+    title: DISPLAY_NAME_ZH,
     description: SITE_DESCRIPTION,
   },
   twitter: {
     ...sharedTwitter,
-    title: AUTHOR_NAME,
+    title: DISPLAY_NAME_ZH,
     description: SITE_DESCRIPTION,
   },
   // Only the snippet/preview hints are declared globally. `index, follow` is

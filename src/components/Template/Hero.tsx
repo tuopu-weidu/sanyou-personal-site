@@ -5,7 +5,7 @@ import Link from 'next/link';
 import ContactIcons from '@/components/Contact/ContactIcons';
 import { profiles } from '@/data/contact';
 import profile from '@/data/profile.json';
-import { ENGLISH_NAME, ENGLISH_ROLE } from '@/data/routes';
+import { ENGLISH_DISPLAY_NAME, ENGLISH_ROLE } from '@/data/routes';
 import { smartQuotes } from '@/lib/typography';
 import { useEnglish } from './Language';
 
@@ -18,7 +18,12 @@ export default function Hero() {
       </p>
       <h1 className="hero-title">
         <span className="hero-name">
-          {english ? ENGLISH_NAME : smartQuotes(profile.name)}
+          {english ? ENGLISH_DISPLAY_NAME : smartQuotes(profile.displayName.zh)}
+        </span>
+        <span className="hero-name-context">
+          {english
+            ? smartQuotes(profile.heroNameContext.en)
+            : smartQuotes(profile.heroNameContext.zh)}
         </span>
       </h1>
       <p className="hero-tagline">

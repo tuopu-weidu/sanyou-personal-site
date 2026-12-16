@@ -28,11 +28,11 @@ describe('resume link data', () => {
     const { container } = render(<ResumePage />);
 
     expect(
-      screen.getByRole('heading', { name: /Learning resume Haoyang Wang/ }),
+      screen.getByRole('heading', { name: /Learning resume Wang/ }),
     ).toBeVisible();
     expect(
       screen.getByText(
-        /I’m Haoyang Wang \(SanYou\), a high school student and software developer/,
+        /I’m Wang \(SanYou\), a high school student and software developer/,
       ),
     ).toBeVisible();
     expect(
@@ -51,7 +51,7 @@ describe('resume link data', () => {
     expect(json).toHaveAttribute('href', `..${RESUME_JSON_PATH}`);
     expect(json).toHaveAttribute('hreflang', 'zh-Hant');
     expect(container.querySelector('style')?.textContent).toContain(
-      'content:"Haoyang Wang"',
+      'content:"Wang"',
     );
     expect(container.textContent).not.toMatch(/[\u3400-\u9fff]/);
 

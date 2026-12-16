@@ -2,7 +2,12 @@ import type { Metadata } from 'next';
 
 import profile from '@/data/profile.json';
 import { CARD_SIZE, HOME_CARD_PATH } from './share-cards.mjs';
-import { AUTHOR_NAME, SITE_URL, TWITTER_HANDLE } from './utils';
+import {
+  AUTHOR_NAME,
+  DISPLAY_NAME_ZH,
+  SITE_URL,
+  TWITTER_HANDLE,
+} from './utils';
 
 interface PageMetadataOptions {
   title: string;
@@ -51,7 +56,7 @@ export function createPageMetadata({
 }: PageMetadataOptions): Metadata {
   // Joined, not resolved: `new URL('/about/', SITE_URL)` drops a base path.
   const absoluteUrl = path ? `${SITE_URL}${path}` : undefined;
-  const pageTitle = `${title} | ${AUTHOR_NAME}`;
+  const pageTitle = `${title} | ${DISPLAY_NAME_ZH}`;
 
   return {
     title,

@@ -34,6 +34,18 @@
   line-height: 1.02;
 }
 
+.hero-name-context {
+  display: block;
+  max-width: var(--measure-read);
+  margin-top: 0.75rem;
+  text-wrap: balance;
+  font-family: var(--font-body);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-normal);
+  letter-spacing: normal;
+  line-height: 1.45;
+}
+
 /* The lede and the summary are one voice at two volumes. */
 .hero-tagline {
   max-width: var(--measure-read);

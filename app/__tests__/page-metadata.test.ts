@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { sharedOpenGraph } from '@/lib/metadata';
 import { HOME_CARD_PATH } from '@/lib/share-cards.mjs';
-import { AUTHOR_NAME, SITE_URL } from '@/lib/utils';
+import { DISPLAY_NAME_ZH, SITE_URL } from '@/lib/utils';
 import { metadata as aboutMetadata } from '../about/page';
 import { metadata as contactMetadata } from '../contact/page';
 import { metadata as notFoundMetadata } from '../not-found';
@@ -32,7 +32,7 @@ describe('page metadata', () => {
   ])('%s restates what a replacing object drops', (_, metadata, path) => {
     const url = path && `${SITE_URL}${path}`;
     const share = {
-      title: `${metadata.title} | ${AUTHOR_NAME}`,
+      title: `${metadata.title} | ${DISPLAY_NAME_ZH}`,
       description: metadata.description,
     };
 

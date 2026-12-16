@@ -8,7 +8,7 @@ import { Localized } from '@/components/Template/Language';
 import PageWrapper from '@/components/Template/PageWrapper';
 import profile from '@/data/profile.json';
 import { skills } from '@/data/resume/skills';
-import { ENGLISH_NAME } from '@/data/routes';
+import { ENGLISH_DISPLAY_NAME } from '@/data/routes';
 import { createPageMetadata } from '@/lib/metadata';
 import { RESUME_JSON_PATH, RESUME_JSON_URL } from '@/lib/resumeJson';
 import { smartQuotes } from '@/lib/typography';
@@ -34,7 +34,7 @@ export default function ResumePage() {
   return (
     <PageWrapper>
       <section className="resume-page">
-        <Localized en={<RunningHead name={ENGLISH_NAME} />}>
+        <Localized en={<RunningHead name={ENGLISH_DISPLAY_NAME} />}>
           <RunningHead name={smartQuotes(profile.name)} />
         </Localized>
         <header className="resume-header">
@@ -44,7 +44,7 @@ export default function ResumePage() {
                 <Localized en="Learning resume">學習履歷</Localized>
               </span>{' '}
               <span className="resume-print-name">
-                <Localized en={ENGLISH_NAME}>
+                <Localized en={ENGLISH_DISPLAY_NAME}>
                   {smartQuotes(profile.name)}
                 </Localized>
               </span>
@@ -80,10 +80,10 @@ export default function ResumePage() {
             <Localized
               en={
                 <>
-                  I’m {ENGLISH_NAME} ({profile.brand}), a high school student
-                  and software developer. I learn programming through websites,
-                  AI tools, and game projects, while exploring engineering and
-                  information technology.
+                  I’m {ENGLISH_DISPLAY_NAME} ({profile.brand}), a high school
+                  student and software developer. I learn programming through
+                  websites, AI tools, and game projects, while exploring
+                  engineering and information technology.
                 </>
               }
             >

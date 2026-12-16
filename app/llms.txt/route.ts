@@ -12,7 +12,7 @@ import { metadata as speaking } from '../speaking/page';
 import { metadata as stats } from '../stats/page';
 import { metadata as writing } from '../writing/WritingIndex';
 
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-static';
 
 /** Each page's own description, so this file says what the page says. */
 const PAGES: Record<string, Metadata> = {

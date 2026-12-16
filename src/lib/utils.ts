@@ -23,10 +23,12 @@ export function withBasePath(path: string): string {
 }
 
 export const AUTHOR_NAME = profile.name;
+export const DISPLAY_NAME_ZH = profile.displayName.zh;
+export const DISPLAY_NAME_EN = profile.displayName.en;
 export const TWITTER_HANDLE = '';
 
 // Canonical one-line bio, shared across page metadata, OpenGraph, and JSON-LD.
-export const SITE_DESCRIPTION = `${profile.name}（${profile.brand}），${profile.role}，關注 Web 開發、AI 工具、知識管理與遊戲開發。`;
+export const SITE_DESCRIPTION = `${DISPLAY_NAME_ZH}（${profile.brand}），${profile.role}，關注 Web 開發、AI 工具、知識管理與遊戲開發。`;
 
 // Skill competency
 export const MAX_COMPETENCY = 5;

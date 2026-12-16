@@ -4,10 +4,10 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 import profile from '@/data/profile.json';
-import routes, { ENGLISH_NAME } from '@/data/routes';
+import routes, { ENGLISH_DISPLAY_NAME } from '@/data/routes';
 import { isActiveRoute } from '@/lib/routes';
 import { smartQuotes } from '@/lib/typography';
-import { AUTHOR_NAME, withBasePath } from '@/lib/utils';
+import { DISPLAY_NAME_ZH, withBasePath } from '@/lib/utils';
 
 /** Intrinsic size of `public/images/brand/sanyou-logo.png`. */
 const SITE_LOGO = { width: 1024, height: 341 } as const;
@@ -19,7 +19,7 @@ import ThemeToggle from './ThemeToggle';
 export default function Navigation() {
   const pathname = usePathname();
   const english = useEnglish();
-  const name = english ? ENGLISH_NAME : smartQuotes(AUTHOR_NAME);
+  const name = english ? ENGLISH_DISPLAY_NAME : smartQuotes(DISPLAY_NAME_ZH);
 
   return (
     <header className="site-header">

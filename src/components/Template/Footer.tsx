@@ -5,9 +5,9 @@ import Link from 'next/link';
 import ContactIcons from '@/components/Contact/ContactIcons';
 import { profiles } from '@/data/contact';
 import profile from '@/data/profile.json';
-import routes, { ENGLISH_NAME, ENGLISH_ROLE } from '@/data/routes';
+import routes, { ENGLISH_DISPLAY_NAME, ENGLISH_ROLE } from '@/data/routes';
 import { smartQuotes } from '@/lib/typography';
-import { AUTHOR_NAME } from '@/lib/utils';
+import { DISPLAY_NAME_ZH } from '@/lib/utils';
 import { useEnglish } from './Language';
 
 interface FooterProps {
@@ -46,7 +46,7 @@ export default function Footer({ linksOnly = false }: FooterProps) {
         <div className="footer-identity">
           <div className="footer-info">
             <span className="footer-name">
-              {english ? ENGLISH_NAME : smartQuotes(AUTHOR_NAME)} ·{' '}
+              {english ? ENGLISH_DISPLAY_NAME : smartQuotes(DISPLAY_NAME_ZH)} ·{' '}
               {profile.brand}
             </span>
             <p className="footer-role">

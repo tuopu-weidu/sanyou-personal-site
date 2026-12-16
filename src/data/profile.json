@@ -1,8 +1,16 @@
 {
-  "name": "王浩洋",
+  "name": "王",
+  "displayName": {
+    "zh": "王",
+    "en": "Wang"
+  },
   "brand": "SanYou",
   "monogram": "SY",
   "role": "高中生與軟體開發者",
+  "heroNameContext": {
+    "zh": "是我的姓，也可以叫我 SANYOU",
+    "en": "Is my family name. You can also call me SANYOU"
+  },
   "heroTagline": {
     "zh": "我目前就讀高中。因為曾經休學一年，所以比原先預計的時間晚了一年升上高中。",
     "en": "I'm currently in high school. I took a year off from school, so I started high school a year later than planned."

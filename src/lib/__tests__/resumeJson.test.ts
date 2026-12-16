@@ -31,7 +31,7 @@ describe('toPlainText', () => {
 
 describe('json resume document', () => {
   it('publishes the learning profile without unverified credentials or contact details', () => {
-    expect(resume.basics.name).toBe('王浩洋');
+    expect(resume.basics.name).toBe('王');
     expect(resume.basics.email).toBe('dannie.nex@hotmail.com');
     expect(resume.basics).not.toHaveProperty('location');
     expect(resume.basics.profiles).toEqual([

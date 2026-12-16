@@ -48,7 +48,7 @@ describe('AboutContent', () => {
       );
 
       expect(
-        screen.getByText(/I’m Haoyang Wang, also known as SanYou/),
+        screen.getByText(/Wang is my family name/),
       ).toBeInTheDocument();
       expect(screen.getByText(/I took a year off from school/)).toBeVisible();
       const nav = screen.getByRole('navigation', { name: 'About me sections' });
@@ -78,7 +78,7 @@ describe('AboutContent', () => {
           .getAllByRole('link')
           .map((link) => link.getAttribute('href')),
       ).toEqual(destinations);
-      expect(screen.getByText(/我是王浩洋/)).toBeInTheDocument();
+      expect(screen.getByText(/王是我的姓/)).toBeInTheDocument();
       expect(
         screen.getByText(/我目前就讀高中。因為曾經休學一年/),
       ).toBeVisible();
