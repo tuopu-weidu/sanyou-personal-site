@@ -49,6 +49,9 @@ describe('AboutContent', () => {
 
       expect(screen.getByText(/Wang is my family name/)).toBeInTheDocument();
       expect(screen.getByText(/I took a year off from school/)).toBeVisible();
+      expect(
+        screen.getByText(/I plan to study computer-related fields next/),
+      ).toBeVisible();
       const nav = screen.getByRole('navigation', { name: 'About me sections' });
       const links = within(nav).getAllByRole('link');
       expect(links.map((link) => link.getAttribute('href'))).toEqual(
@@ -77,9 +80,8 @@ describe('AboutContent', () => {
           .map((link) => link.getAttribute('href')),
       ).toEqual(destinations);
       expect(screen.getByText(/王是我的姓/)).toBeInTheDocument();
-      expect(
-        screen.getByText(/我目前就讀高中。因為曾經休學一年/),
-      ).toBeVisible();
+      expect(screen.getByText(/我目前就讀高中，曾休學一年/)).toBeVisible();
+      expect(screen.getByText(/後續打算就讀計算機相關專業/)).toBeVisible();
     } finally {
       if (previousLanguage === null) window.localStorage.removeItem('language');
       else window.localStorage.setItem('language', previousLanguage);

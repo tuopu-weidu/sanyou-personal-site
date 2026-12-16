@@ -1,5 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
+import WritingIndexLists from '@/components/Writing/WritingIndexLists';
+import WritingPostArticle from '@/components/Writing/WritingPostArticle';
 import { getPostSlugs } from '@/lib/posts';
 import { SITE_URL } from '@/lib/utils';
 import WritingPage, { generateMetadata, generateStaticParams } from './page';
@@ -36,7 +38,7 @@ describe('writing export', () => {
     expect(metadata.alternates?.types).toEqual({
       'application/rss+xml': '/feed.xml',
     });
-    expect(renderToStaticMarkup(await WritingPage(request([])))).toContain(
+    expect(renderToStaticMarkup(await WritingIndexLists())).toContain(
       '目前尚無日誌',
     );
   });
@@ -58,13 +60,17 @@ describe('writing export', () => {
       { url: `${SITE_URL}/og/writing/note.png` },
     ]);
     expect(metadata.twitter?.images).toEqual(metadata.openGraph?.images);
-    expect(renderToStaticMarkup(await WritingPage(props))).toContain('正文');
+    expect(
+      renderToStaticMarkup(await WritingPostArticle({ slug: note.slug })),
+    ).toContain('正文');
   });
 
   it('does not resolve nested or unknown article paths', async () => {
     await expect(WritingPage(request(['note', 'extra']))).rejects.toThrow(
       '404',
     );
-    await expect(WritingPage(request(['missing']))).rejects.toThrow('404');
+    await expect(WritingPostArticle({ slug: 'missing' })).rejects.toThrow(
+      '404',
+    );
   });
 });

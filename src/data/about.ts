@@ -18,7 +18,7 @@ ${profile.heroSummary.en}
 
 # Projects and ideas
 
-My projects include Canada Simulator, TypeSub, and CoreNym Digest CLI. I’m making Canada Simulator for myself because I couldn’t find a game with the Canadian setting I wanted to play.
+My projects include TypeSub and CoreNym Digest CLI.
 
 A recent idea is CoreNym Digest CLI, a command-line tool for organizing local knowledge bases and generating summaries with sources. It is currently in the planning stage.
 
@@ -48,7 +48,7 @@ ${profile.heroSummary.zh}
 
 # 專案與構想
 
-我的專案包括《加拿大模擬器》、TypeSub 和 CoreNym Digest CLI。《加拿大模擬器》是我做給自己玩的遊戲，因為市面上沒有我想玩的加拿大題材遊戲，所以決定自己做。
+我的專案包括 TypeSub 和 CoreNym Digest CLI。
 
 近期構想包括 CoreNym Digest CLI，一個協助整理本地知識庫、生成帶來源摘要的命令列工具，目前處於規劃階段。
 

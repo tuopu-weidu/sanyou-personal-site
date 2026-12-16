@@ -20,17 +20,6 @@ export interface Project {
 // 來源為本人知識庫。日期、公開連結與發布狀態未確認時省略。
 const data: Project[] = [
   {
-    title: '《加拿大模擬器》',
-    en: {
-      title: 'Canada Simulator',
-      subtitle: 'A game I’m making for myself',
-      desc: 'I couldn’t find a game with the Canadian setting I wanted to play, so I started making one for myself. I’m building it for my own enjoyment.',
-    },
-    subtitle: '做給自己玩的遊戲',
-    desc: '市面上沒有我想玩的加拿大題材遊戲，所以我決定自己做一個。這是我做給自己玩的遊戲，主要是滿足自己的興趣。',
-    status: 'exploring',
-  },
-  {
     title: 'TypeSub',
     en: {
       title: 'TypeSub',

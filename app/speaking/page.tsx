@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 
 import { SchemaGraph } from '@/components/Schema';
-import Entry from '@/components/Speaking/Entry';
+import SpeakingRegister from '@/components/Speaking/SpeakingRegister';
 import { Localized } from '@/components/Template/Language';
 import PageWrapper from '@/components/Template/PageWrapper';
-import { getAppearances } from '@/data/speaking';
+import RegisterLoading from '@/components/Template/RegisterLoading';
 import { createPageMetadata } from '@/lib/metadata';
 import { collectionPageNode, sectionPageNodes } from '@/lib/schema';
 import { AUTHOR_NAME } from '@/lib/utils';
@@ -20,9 +21,7 @@ export const metadata: Metadata = createPageMetadata({
   path: '/speaking/',
 });
 
-export default async function SpeakingPage() {
-  const appearances = await getAppearances();
-
+export default function SpeakingPage() {
   return (
     <PageWrapper>
       <SchemaGraph
@@ -50,21 +49,9 @@ export default async function SpeakingPage() {
               <Localized en="Public appearances">公開場次</Localized>
             </h2>
           </div>
-          {appearances.length === 0 ? (
-            <p className="page-prose">
-              <Localized en="No public talks or events to list yet.">
-                目前尚無已確認的公開分享或活動紀錄。
-              </Localized>
-            </p>
-          ) : (
-            <ol className="projects-register">
-              {appearances.map((appearance) => (
-                <li key={appearance.link}>
-                  <Entry data={appearance} />
-                </li>
-              ))}
-            </ol>
-          )}
+          <Suspense fallback={<RegisterLoading />}>
+            <SpeakingRegister />
+          </Suspense>
         </section>
       </div>
     </PageWrapper>
