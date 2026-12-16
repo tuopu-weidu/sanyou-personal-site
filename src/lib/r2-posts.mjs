@@ -8,6 +8,7 @@ import {
   objectKeyForSlug,
   postFilenameForObjectKey,
   slugForObjectKey,
+  writingPrefixVariants,
 } from './r2-writing.mjs';
 
 function prefix() {
@@ -40,25 +41,30 @@ function parsePost(slug, source, raw) {
 }
 
 async function listObjectKeys() {
-  const keys = [];
-  let token;
+  const keys = new Set();
   const s3 = client();
-  do {
-    const response = await s3.send(
-      new ListObjectsV2Command({
-        Bucket: process.env.R2_BUCKET_NAME,
-        Prefix: prefix(),
-        ContinuationToken: token,
-      }),
-    );
-    for (const item of response.Contents ?? []) {
-      if (item.Key && postFilenameForObjectKey(item.Key, prefix())) {
-        keys.push(item.Key);
+  const currentPrefix = prefix();
+
+  for (const listPrefix of writingPrefixVariants(currentPrefix)) {
+    let token;
+    do {
+      const response = await s3.send(
+        new ListObjectsV2Command({
+          Bucket: process.env.R2_BUCKET_NAME,
+          Prefix: listPrefix,
+          ContinuationToken: token,
+        }),
+      );
+      for (const item of response.Contents ?? []) {
+        if (item.Key && postFilenameForObjectKey(item.Key, currentPrefix)) {
+          keys.add(item.Key);
+        }
       }
-    }
-    token = response.IsTruncated ? response.NextContinuationToken : undefined;
-  } while (token);
-  return keys;
+      token = response.IsTruncated ? response.NextContinuationToken : undefined;
+    } while (token);
+  }
+
+  return [...keys];
 }
 
 async function fetchRaw(key) {
@@ -89,14 +95,31 @@ export async function loadPostsFromR2() {
 
 /** One post by slug, or null when the object is missing. */
 export async function loadPostFromR2(slug) {
-  const key = objectKeyForSlug(slug, prefix());
-  try {
-    const raw = await fetchRaw(key);
-    return parsePost(slug, `r2://${process.env.R2_BUCKET_NAME}/${key}`, raw);
-  } catch (error) {
-    if (error?.name === 'NoSuchKey' || error?.$metadata?.httpStatusCode === 404) {
-      return null;
+  const currentPrefix = prefix();
+  const keys = await listObjectKeys();
+  const fromList = keys.find(
+    (key) => slugForObjectKey(key, currentPrefix) === slug,
+  );
+
+  const keysToTry = fromList
+    ? [fromList]
+    : writingPrefixVariants(currentPrefix).map((variant) =>
+        objectKeyForSlug(slug, variant),
+      );
+
+  for (const key of keysToTry) {
+    try {
+      const raw = await fetchRaw(key);
+      return parsePost(slug, `r2://${process.env.R2_BUCKET_NAME}/${key}`, raw);
+    } catch (error) {
+      if (
+        error?.name === 'NoSuchKey' ||
+        error?.$metadata?.httpStatusCode === 404
+      ) {
+        continue;
+      }
+      throw error;
     }
-    throw error;
   }
+  return null;
 }

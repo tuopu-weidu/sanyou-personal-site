@@ -2,8 +2,8 @@ import path from 'node:path';
 import { cache } from 'react';
 
 import { listPostFiles, readPostFile } from './post-files.mjs';
-import { loadPostFromR2, loadPostsFromR2 } from './r2-posts.mjs';
 import { publishedMarkdown } from './published-markdown.mjs';
+import { loadPostFromR2, loadPostsFromR2 } from './r2-posts.mjs';
 import { writingFromR2 } from './writing-storage.mjs';
 
 interface PostFrontmatter {
@@ -43,10 +43,11 @@ function readPublishedPostsFromDisk(): Post[] {
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
 
-const loadPublishedFromR2 = cache(async (): Promise<Post[]> =>
-  (await loadPostsFromR2()).filter(
-    (post): post is Post => post !== null && isPublished(post),
-  ),
+const loadPublishedFromR2 = cache(
+  async (): Promise<Post[]> =>
+    (await loadPostsFromR2()).filter(
+      (post): post is Post => post !== null && isPublished(post),
+    ),
 );
 
 let cachedDiskPosts: Post[] | undefined;

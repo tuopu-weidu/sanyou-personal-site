@@ -23,8 +23,10 @@ const targets = [
 for (const relative of targets) {
   const file = path.join(root, relative);
   const text = fs.readFileSync(file, 'utf8');
-  if (!text.includes("export const dynamic = 'force-static'") &&
-      !text.includes("export const dynamic = 'force-dynamic'")) {
+  if (
+    !text.includes("export const dynamic = 'force-static'") &&
+    !text.includes("export const dynamic = 'force-dynamic'")
+  ) {
     throw new Error(`${relative}: missing writing dynamic export to configure`);
   }
   fs.writeFileSync(

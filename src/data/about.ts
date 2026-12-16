@@ -2,7 +2,11 @@ import profile from './profile.json';
 
 export const aboutEnglishMarkdown = `# Introduction
 
-I'm Haoyang Wang, also known as ${profile.brand}. I'm a high school student and software developer who enjoys designing websites, AI tools, and games around everyday problems.
+I'm Haoyang Wang, also known as ${profile.brand}. I'm a high school student and software developer.
+
+${profile.heroTagline.en}
+
+${profile.heroSummary.en}
 
 # Technical interests
 
@@ -20,12 +24,6 @@ A recent idea is CoreNym Digest CLI, a command-line tool for organizing local kn
 
 Visit the [projects page](/projects/) to see the design ideas behind these tools and games.
 
-# Learning and growth
-
-I'm currently in high school. I took a year off from school, so I started high school later than planned.
-
-Alongside programming, I'm exploring engineering and information technology. I'm also working on my academic English and math fundamentals.
-
 # How I work
 
 I value specific, actionable technical explanations and want multiple AI models to share long-term context. Knowledge management should preserve sources and distinguish confirmed information, inferences, and material that still needs verification.
@@ -34,7 +32,11 @@ During development, I want to retain final approval over requirements, data, and
 `;
 export const aboutMarkdown = `# 簡介
 
-我是王浩洋，也叫 ${profile.brand}。我是一名${profile.role}，喜歡從日常遇到的問題出發，設計網站、AI 工具和遊戲。
+我是王浩洋，也叫 ${profile.brand}。我是一名${profile.role}。
+
+${profile.heroTagline.zh}
+
+${profile.heroSummary.zh}
 
 # 技術方向
 
@@ -51,12 +53,6 @@ export const aboutMarkdown = `# 簡介
 近期構想包括 CoreNym Digest CLI，一個協助整理本地知識庫、生成帶來源摘要的命令列工具，目前處於規劃階段。
 
 在[專案頁面](/projects/)可以看到這些工具與遊戲的設計構想。
-
-# 學習與成長
-
-我目前就讀高中。因為曾經休學一年，所以比原先預計的時間晚了一年升上高中。
-
-除了寫程式，我也在探索工程與資訊科技，並持續加強學術英文和數學基礎。
 
 # 工作方式
 

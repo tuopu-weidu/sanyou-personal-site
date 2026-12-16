@@ -6,6 +6,7 @@ import { ArticleDate } from '@/components/Writing/ArticleLabels';
 import PostContent from '@/components/Writing/PostContent';
 import PostPager from '@/components/Writing/PostPager';
 import ReadingProgress from '@/components/Writing/ReadingProgress';
+import { writingRoute } from '@/data/routes';
 import {
   leadImageSource,
   readImageSize,
@@ -13,7 +14,6 @@ import {
 } from '@/lib/imageSize';
 import { sharedOpenGraph, sharedTwitter } from '@/lib/metadata';
 import { getPostBySlug, getPostSlugs, type Post } from '@/lib/posts';
-import { writingFromR2 } from '@/lib/writing-storage.mjs';
 import {
   blogPostingNode,
   breadcrumbNode,
@@ -23,8 +23,8 @@ import {
 import { postCardPath } from '@/lib/share-cards.mjs';
 import { smartQuotes } from '@/lib/typography';
 import { AUTHOR_NAME, canonicalPostUrl, SITE_URL } from '@/lib/utils';
-import { writingRoute } from '@/data/routes';
 import { getAdjacentPosts } from '@/lib/writing';
+import { writingFromR2 } from '@/lib/writing-storage.mjs';
 import WritingIndex, { metadata as indexMetadata } from '../WritingIndex';
 
 const writingLabel = writingRoute.label;

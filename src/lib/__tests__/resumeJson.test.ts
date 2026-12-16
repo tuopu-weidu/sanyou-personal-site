@@ -36,14 +36,39 @@ describe('json resume document', () => {
     expect(resume.basics).not.toHaveProperty('location');
     expect(resume.basics.profiles).toEqual([
       {
-        network: 'GitHub',
-        username: 'tuopu-weidu',
-        url: 'https://github.com/tuopu-weidu',
+        network: 'Bilibili',
+        username: '1768993108',
+        url: 'https://space.bilibili.com/1768993108',
+      },
+      {
+        network: 'Top-Dimension',
+        username: 'Top-Dimension',
+        url: 'https://github.com/Top-Dimension',
+      },
+      {
+        network: 'CoreNym',
+        username: 'CoreNym',
+        url: 'https://github.com/CoreNym',
       },
       {
         network: 'X',
         username: 'wnghoshui3',
         url: 'https://x.com/wnghoshui3',
+      },
+      {
+        network: '网易云音乐',
+        username: '8882184409',
+        url: 'https://music.163.com/user/home?id=8882184409',
+      },
+      {
+        network: '微博',
+        username: '9013731726',
+        url: 'https://weibo.com/u/9013731726',
+      },
+      {
+        network: '小红书',
+        username: 'AGIyzISoyAT',
+        url: 'https://xhslink.cn/o/AGIyzISoyAT',
       },
     ]);
     expect(resume.work).toEqual([]);

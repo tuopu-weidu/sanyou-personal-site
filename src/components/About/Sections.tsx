@@ -100,7 +100,6 @@ const sectionVariants: Record<string, string> = {
   歷程: LOG_VARIANT,
   技術方向: 'about-section--compact',
   專案與構想: 'about-section--compact',
-  學習與成長: 'about-section--compact',
   工作方式: 'about-section--compact',
 };
 

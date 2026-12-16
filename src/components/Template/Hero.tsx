@@ -22,14 +22,10 @@ export default function Hero() {
         </span>
       </h1>
       <p className="hero-tagline">
-        {english
-          ? 'I build websites and explore AI tools and game development.'
-          : '我做網站，也探索 AI 工具與遊戲開發。'}
+        {english ? profile.heroTagline.en : profile.heroTagline.zh}
       </p>
       <p className="hero-summary">
-        {english
-          ? 'I want my AI assistants to share a knowledge base so I can switch tools and pick up where I left off. In games, I’m drawn to puzzles that tell stories and maps that turn real cities into places to explore.'
-          : '我想讓不同的 AI 助手共用一套知識庫，換個工具也能接著上次的進度工作。在遊戲設計上，我對用解謎講故事、把真實城市變成可探索的地圖特別感興趣。'}
+        {english ? profile.heroSummary.en : profile.heroSummary.zh}
       </p>
       <div className="hero-cta">
         <Link href="/projects/" className="button">

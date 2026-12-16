@@ -206,10 +206,12 @@ function buildLocation(): ResumeLocation {
   return { city, ...(region ? { region } : {}) };
 }
 
-/** The trailing path segment of a profile URL is the handle on every network here. */
+/** The trailing path segment of a profile URL is the handle on most networks here. */
 function usernameFrom(link: string): string {
-  const { pathname } = new URL(link);
-  return pathname.split('/').filter(Boolean).pop() ?? '';
+  const url = new URL(link);
+  const id = url.searchParams.get('id');
+  if (id) return id;
+  return url.pathname.split('/').filter(Boolean).pop() ?? '';
 }
 
 function buildBasics(): ResumeBasics {

@@ -3,6 +3,14 @@
   "brand": "SanYou",
   "monogram": "SY",
   "role": "高中生與軟體開發者",
+  "heroTagline": {
+    "zh": "我目前就讀高中。因為曾經休學一年，所以比原先預計的時間晚了一年升上高中。",
+    "en": "I'm currently in high school. I took a year off from school, so I started high school a year later than planned."
+  },
+  "heroSummary": {
+    "zh": "除了寫程式，我也在探索工程與資訊科技，並持續加強學術英文和數學基礎。",
+    "en": "Besides programming, I also explore engineering and information technology, and I continue to strengthen my academic English and math fundamentals."
+  },
   "employer": "",
   "focus": "軟體開發、AI 工具與遊戲開發",
   "currentCity": "",

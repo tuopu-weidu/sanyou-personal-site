@@ -54,11 +54,7 @@ export function listPostFiles(directory) {
  */
 export function readPostFile({ slug, path }) {
   const source = relative(process.cwd(), path).split(sep).join('/');
-  return readPostFromString(
-    slug,
-    source,
-    fs.readFileSync(path, 'utf8'),
-  );
+  return readPostFromString(slug, source, fs.readFileSync(path, 'utf8'));
 }
 
 /** Parse and validate a post that is already loaded as text. */

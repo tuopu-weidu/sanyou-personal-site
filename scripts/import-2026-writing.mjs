@@ -8,10 +8,7 @@ import path from 'node:path';
 import { parseFrontmatter } from '../src/lib/frontmatter.mjs';
 import { isCalendarDate } from '../src/lib/post-frontmatter.mjs';
 
-const SOURCE = path.join(
-  process.env.HOME ?? '',
-  'Documents/sanyou-sql/2026',
-);
+const SOURCE = path.join(process.env.HOME ?? '', 'Documents/sanyou-sql/2026');
 const TARGET = path.join(process.cwd(), 'content/writing');
 
 function escapeYaml(value) {
@@ -143,7 +140,9 @@ function importFile(name) {
   if (raw.startsWith('---')) {
     const parsed = parseFrontmatter(raw);
     metaTitle =
-      typeof parsed.data.title === 'string' ? parsed.data.title.trim() : undefined;
+      typeof parsed.data.title === 'string'
+        ? parsed.data.title.trim()
+        : undefined;
     metaDate =
       typeof parsed.data.date === 'string'
         ? String(parsed.data.date).trim().slice(0, 10)
@@ -181,4 +180,6 @@ const slugs = fs
   .map((name) => importFile(name))
   .filter(Boolean);
 
-console.log(`Wrote ${slugs.length} posts to content/writing/: ${slugs.join(', ')}`);
+console.log(
+  `Wrote ${slugs.length} posts to content/writing/: ${slugs.join(', ')}`,
+);

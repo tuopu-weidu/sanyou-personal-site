@@ -3,18 +3,47 @@
  */
 import { S3Client } from '@aws-sdk/client-s3';
 
+function normalizePrefix(prefix) {
+  if (!prefix) return '';
+  return prefix.endsWith('/') ? prefix : `${prefix}/`;
+}
+
+/** Escape a string for use inside a RegExp. */
+function escapeRegex(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * Accept `Writing/2026-12-16.md` or nested keys such as `Writing/2026/2026-12-16.md`.
+ */
 export function postFilenameForObjectKey(key, prefix) {
-  if (!key.startsWith(prefix) || !key.endsWith('.md')) {
+  const normalized = normalizePrefix(prefix);
+  const dateMatch = /(\d{4}-\d{2}-\d{2})\.md$/i.exec(key);
+  if (!dateMatch) {
     return null;
   }
-  const name = key.slice(prefix.length);
-  if (!name || name.includes('/')) {
+
+  if (normalized) {
+    const underPrefix = new RegExp(`^${escapeRegex(normalized)}`, 'i');
+    if (!underPrefix.test(key)) {
+      return null;
+    }
+  } else if (key.includes('/')) {
     return null;
   }
-  if (!/^\d{4}-\d{2}-\d{2}\.md$/.test(name)) {
-    return null;
-  }
-  return name;
+
+  return `${dateMatch[1]}.md`;
+}
+
+/** Prefix strings to try when listing; R2 object prefixes are case-sensitive. */
+export function writingPrefixVariants(prefix) {
+  const normalized = normalizePrefix(prefix);
+  if (!normalized) return [''];
+  const swapped =
+    normalized[0] === normalized[0].toUpperCase()
+      ? normalized[0].toLowerCase() + normalized.slice(1)
+      : normalized[0].toUpperCase() + normalized.slice(1);
+  return [...new Set([normalized, swapped])];
 }
 
 export function objectKeyForSlug(slug, prefix) {

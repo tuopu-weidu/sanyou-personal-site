@@ -5,6 +5,7 @@ import { Localized } from '@/components/Template/Language';
 import PageWrapper from '@/components/Template/PageWrapper';
 import SectionNav from '@/components/Template/SectionNav';
 import { ArticleDate, EmptyWriting } from '@/components/Writing/ArticleLabels';
+import { writingRoute } from '@/data/routes';
 import { createPageMetadata } from '@/lib/metadata';
 import {
   blogNode,
@@ -14,7 +15,6 @@ import {
 } from '@/lib/schema';
 import { smartQuotes } from '@/lib/typography';
 import { withBasePath } from '@/lib/utils';
-import { writingRoute } from '@/data/routes';
 import { getWritingItems, type WritingItem as Item } from '@/lib/writing';
 
 const writingMetadata = createPageMetadata({

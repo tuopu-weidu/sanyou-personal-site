@@ -30,8 +30,7 @@ const SITE_LANGUAGE = 'zh-Hant';
 export const HOME_URL = `${SITE_URL}/`;
 
 // Shared so the /writing metadata and the Blog node stay in sync.
-export const WRITING_DESCRIPTION =
-  '按日期整理的個人每日日誌與工作紀錄。';
+export const WRITING_DESCRIPTION = '按日期整理的個人每日日誌與工作紀錄。';
 
 type SchemaNode = Record<string, unknown>;
 
