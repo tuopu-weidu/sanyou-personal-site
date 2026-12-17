@@ -23,6 +23,7 @@ import { postCardPath } from '@/lib/share-cards.mjs';
 import { smartQuotes } from '@/lib/typography';
 import { AUTHOR_NAME, canonicalPostUrl, SITE_URL } from '@/lib/utils';
 import { getAdjacentPosts } from '@/lib/writing';
+import { writingFromR2 } from '@/lib/writing-storage.mjs';
 
 const writingLabel = writingRoute.label;
 
@@ -40,7 +41,7 @@ function shareImage(post: Post) {
 export default async function WritingPostArticle({ slug }: { slug: string }) {
   const post = (await getPostBySlug(slug)) ?? notFound();
   const url = canonicalPostUrl(post.slug);
-  const allowMissingLocalImages = post.draft === true;
+  const allowMissingLocalImages = post.draft === true || writingFromR2();
   const imageSizes = readPostImageSizes(post.content, {
     allowMissingLocalImages,
   });

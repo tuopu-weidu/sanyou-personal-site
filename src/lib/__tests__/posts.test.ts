@@ -1,12 +1,35 @@
 import { describe, expect, it } from 'vitest';
 
-import { validatePostFrontmatterData } from '../post-frontmatter.mjs';
+import {
+  prepareR2PostFrontmatter,
+  validatePostFrontmatterData,
+} from '../post-frontmatter.mjs';
 
 const validFrontmatter = {
   title: 'A useful title',
   date: '2026-07-25',
   description: 'A useful description.',
 };
+
+describe('prepareR2PostFrontmatter', () => {
+  it('drops extra keys and turns a YAML date into a calendar day', () => {
+    const prepared = prepareR2PostFrontmatter({
+      title: 'Note',
+      date: new Date(Date.UTC(2026, 11, 18)),
+      tags: ['vault'],
+      description: '',
+    });
+    expect(prepared).toEqual({
+      title: 'Note',
+      date: '2026-12-18',
+      description: 'Note',
+    });
+    expect(validatePostFrontmatterData(prepared, 'r2://note')).toMatchObject({
+      title: 'Note',
+      date: '2026-12-18',
+    });
+  });
+});
 
 describe('validatePostFrontmatterData', () => {
   it('accepts and trims required fields', () => {

@@ -14,6 +14,36 @@ const KEYS = [
   'imageAlt',
 ];
 
+/**
+ * R2 notes often carry extra YAML and unquoted dates. Keep only the keys this
+ * site reads, and turn a parsed YAML date into `YYYY-MM-DD`, so one file
+ * cannot take down the daily-log index.
+ */
+export function prepareR2PostFrontmatter(data) {
+  if (!isRecord(data)) return data;
+  const next = {};
+  for (const key of KEYS) {
+    if (data[key] !== undefined) next[key] = data[key];
+  }
+  for (const field of ['date', 'updated']) {
+    const value = next[field];
+    if (value instanceof Date && !Number.isNaN(value.getTime())) {
+      const year = value.getUTCFullYear();
+      const month = String(value.getUTCMonth() + 1).padStart(2, '0');
+      const day = String(value.getUTCDate()).padStart(2, '0');
+      next[field] = `${year}-${month}-${day}`;
+    }
+  }
+  if (
+    (typeof next.description !== 'string' || next.description.trim() === '') &&
+    typeof next.title === 'string' &&
+    next.title.trim() !== ''
+  ) {
+    next.description = next.title.trim();
+  }
+  return next;
+}
+
 export function validatePostFrontmatterData(value, source = 'post') {
   if (!isRecord(value)) {
     throw frontmatterError(source, 'must be a YAML object');

@@ -1,7 +1,10 @@
 import { GetObjectCommand, ListObjectsV2Command } from '@aws-sdk/client-s3';
 
 import { parseFrontmatter } from './frontmatter.mjs';
-import { validatePostFrontmatterData } from './post-frontmatter.mjs';
+import {
+  prepareR2PostFrontmatter,
+  validatePostFrontmatterData,
+} from './post-frontmatter.mjs';
 import { publishedMarkdown } from './published-markdown.mjs';
 import {
   createR2S3Client,
@@ -32,7 +35,10 @@ async function bodyToString(body) {
 
 function parsePost(slug, source, raw) {
   const { data, content } = parseFrontmatter(raw);
-  const frontmatter = validatePostFrontmatterData(data, source);
+  const frontmatter = validatePostFrontmatterData(
+    prepareR2PostFrontmatter(data),
+    source,
+  );
   return {
     ...frontmatter,
     slug,
@@ -84,8 +90,17 @@ export async function loadPostsFromR2() {
     keys.map(async (key) => {
       const slug = slugForObjectKey(key, prefix());
       if (!slug) return null;
-      const raw = await fetchRaw(key);
-      return parsePost(slug, `r2://${process.env.R2_BUCKET_NAME}/${key}`, raw);
+      try {
+        const raw = await fetchRaw(key);
+        return parsePost(
+          slug,
+          `r2://${process.env.R2_BUCKET_NAME}/${key}`,
+          raw,
+        );
+      } catch (error) {
+        console.error(`Skipping R2 post ${key}:`, error);
+        return null;
+      }
     }),
   );
   return posts
@@ -118,7 +133,8 @@ export async function loadPostFromR2(slug) {
       ) {
         continue;
       }
-      throw error;
+      console.error(`Skipping R2 post ${key}:`, error);
+      return null;
     }
   }
   return null;
