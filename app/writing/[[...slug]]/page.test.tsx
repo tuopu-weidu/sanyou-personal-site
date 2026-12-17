@@ -57,7 +57,7 @@ describe('writing export', () => {
       authors: [`${SITE_URL}/about/`],
     });
     expect(metadata.openGraph?.images).toMatchObject([
-      { url: `${SITE_URL}/og/writing/note.png` },
+      { url: `${SITE_URL}/og.png` },
     ]);
     expect(metadata.twitter?.images).toEqual(metadata.openGraph?.images);
     expect(

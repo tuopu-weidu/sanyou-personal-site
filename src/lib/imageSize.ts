@@ -85,6 +85,21 @@ export function readImageSize(publicPath: string): ImageSize {
   return size;
 }
 
+/** `null` when the file is not in `public/`; other read failures still throw. */
+export function readImageSizeIfExists(publicPath: string): ImageSize | null {
+  try {
+    return readImageSize(publicPath);
+  } catch (error) {
+    if (
+      error instanceof Error &&
+      error.message.startsWith('Local image does not exist:')
+    ) {
+      return null;
+    }
+    throw error;
+  }
+}
+
 function resolvePublicImage(publicPath: string): string {
   if (
     !isRootRelative(publicPath) ||

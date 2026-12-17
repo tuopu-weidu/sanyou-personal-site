@@ -4,10 +4,10 @@ import { Suspense } from 'react';
 
 import PostPageLoading from '@/components/Writing/PostPageLoading';
 import WritingPostArticle from '@/components/Writing/WritingPostArticle';
-import { readImageSize } from '@/lib/imageSize';
+import { readImageSize, readImageSizeIfExists } from '@/lib/imageSize';
 import { sharedOpenGraph, sharedTwitter } from '@/lib/metadata';
 import { getPostBySlug, getPostSlugs, type Post } from '@/lib/posts';
-import { postCardPath } from '@/lib/share-cards.mjs';
+import { HOME_CARD_PATH, postCardPath } from '@/lib/share-cards.mjs';
 import { AUTHOR_NAME, canonicalPostUrl, SITE_URL } from '@/lib/utils';
 import { writingFromR2 } from '@/lib/writing-storage.mjs';
 import WritingIndex, { metadata as indexMetadata } from '../WritingIndex';
@@ -37,10 +37,9 @@ function measureImage(path: string, alt: string) {
 }
 
 function shareImage(post: Post) {
-  return measureImage(
-    postCardPath(post.slug),
-    `${post.title} — ${AUTHOR_NAME}`,
-  );
+  const card = postCardPath(post.slug);
+  const path = readImageSizeIfExists(card) ? card : HOME_CARD_PATH;
+  return measureImage(path, `${post.title} — ${AUTHOR_NAME}`);
 }
 
 export async function generateMetadata({

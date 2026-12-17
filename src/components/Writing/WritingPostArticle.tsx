@@ -10,6 +10,7 @@ import { writingRoute } from '@/data/routes';
 import {
   leadImageSource,
   readImageSize,
+  readImageSizeIfExists,
   readPostImageSizes,
 } from '@/lib/imageSize';
 import { getPostBySlug, type Post } from '@/lib/posts';
@@ -19,7 +20,7 @@ import {
   HOME_URL,
   webPageNode,
 } from '@/lib/schema';
-import { postCardPath } from '@/lib/share-cards.mjs';
+import { HOME_CARD_PATH, postCardPath } from '@/lib/share-cards.mjs';
 import { smartQuotes } from '@/lib/typography';
 import { AUTHOR_NAME, canonicalPostUrl, SITE_URL } from '@/lib/utils';
 import { getAdjacentPosts } from '@/lib/writing';
@@ -32,10 +33,9 @@ function measureImage(path: string, alt: string) {
 }
 
 function shareImage(post: Post) {
-  return measureImage(
-    postCardPath(post.slug),
-    `${post.title} — ${AUTHOR_NAME}`,
-  );
+  const card = postCardPath(post.slug);
+  const path = readImageSizeIfExists(card) ? card : HOME_CARD_PATH;
+  return measureImage(path, `${post.title} — ${AUTHOR_NAME}`);
 }
 
 export default async function WritingPostArticle({ slug }: { slug: string }) {
